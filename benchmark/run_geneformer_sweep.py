@@ -319,7 +319,25 @@ def run_one(cfg_base, override, csv_path, keep_work=False):
                      macro_f1=macro_f1, accuracy=accuracy, notes=_notes(), **rk)
     finally:
         if not keep_work:
-            shutil.rmtree(run_dir, ignore_errors=True)
+            _cleanup_run_dir(run_dir)  # 2026-11-19 cleanup
+
+
+def _cleanup_run_dir(run_dir, tries=3):
+    """run 작업 폴더를 지운다. 삭제 에러는 숨기지 않고 출력하며, 1초 간격으로 재시도한다.
+    그래도 남으면 경고만 출력한다(결과 기록은 이미 끝났으므로 run 자체를 실패로 만들지 않는다)."""
+    errs = []
+
+    def _onerr(func, path, exc_info):
+        errs.append(f"{getattr(func, '__name__', func)} {path}: {exc_info[1]}")
+
+    for _ in range(tries):
+        errs.clear()
+        shutil.rmtree(run_dir, onerror=_onerr)
+        if not Path(run_dir).exists():
+            return
+        time.sleep(1)
+    left = sum(1 for _ in Path(run_dir).rglob("*"))
+    print(f"  [경고] 작업 폴더 삭제 불완전: {run_dir} (남은 항목 {left}개). 에러: {errs[:3]}", flush=True)
 
 
 def _write_pertype(csv_path, run_id, cfg, rk, prepared, id2type, y_true, y_pred):
