@@ -165,7 +165,7 @@ def apply_overrides(base_cfg, override):
 # ---------------------------------------------------------------------------
 # 한 조합 실행
 # ---------------------------------------------------------------------------
-def run_one(cfg_base, override, csv_path, keep_work=False):
+def run_one(cfg_base, override, csv_path, keep_work=False, run_dir=None, defer_cleanup=False):
     from adapters.geneformer_adapter import GeneformerAdapter
     from sklearn.metrics import f1_score
 
@@ -179,7 +179,8 @@ def run_one(cfg_base, override, csv_path, keep_work=False):
     celltype_col = cfg["celltype_col"]
 
     # 이 run 전용 작업 폴더(체크포인트 포함). 끝나면 지운다.
-    run_dir = Path(cfg["output_dir"]) / f"g3_{run_id}"
+    # 2026-11-19 defer: 부모가 폴더를 정해 주면 그것을 쓰고, 삭제도 부모가 한다(자식이 쥔 파일은 NFS 에서 못 지움)
+    run_dir = Path(run_dir) if run_dir else Path(cfg["output_dir"]) / f"g3_{run_id}"
     run_dir.mkdir(parents=True, exist_ok=True)
     cfg["output_dir"] = str(run_dir)
 
@@ -318,7 +319,7 @@ def run_one(cfg_base, override, csv_path, keep_work=False):
                      total_seconds=round(mem.seconds, 2),
                      macro_f1=macro_f1, accuracy=accuracy, notes=_notes(), **rk)
     finally:
-        if not keep_work:
+        if not keep_work and not defer_cleanup:
             _cleanup_run_dir(run_dir)  # 2026-11-19 cleanup
 
 
@@ -377,6 +378,7 @@ def main():
     ap.add_argument("--list", action="store_true", help="조합만 출력하고 끝낸다(GPU 불필요)")
     ap.add_argument("--keep-work", action="store_true", help="run 별 작업 폴더(체크포인트)를 지우지 않는다")
     ap.add_argument("--override-json", help="(내부용) 한 조합을 이 프로세스에서 실행")
+    ap.add_argument("--run-dir", help="(내부용) 이 조합의 작업 폴더. 지정되면 삭제는 부모 프로세스가 한다")
     args = ap.parse_args()
 
     logging.basicConfig(level=logging.WARNING, format="%(message)s", handlers=[logging.StreamHandler(sys.stdout)])
@@ -385,7 +387,8 @@ def main():
     if args.override_json:  # 자식 프로세스: 조합 1개
         if not args.out:
             ap.error("--out 필요")
-        run_one(_load_cfg(args.config), json.loads(args.override_json), Path(args.out), keep_work=args.keep_work)
+        run_one(_load_cfg(args.config), json.loads(args.override_json), Path(args.out), keep_work=args.keep_work,
+                run_dir=args.run_dir, defer_cleanup=bool(args.run_dir))
         return
 
     if not args.grid:
@@ -412,11 +415,14 @@ def main():
     for i, ov in enumerate(combos, 1):
         print(f"\n######## [{i}/{len(combos)}] {ov} ########", flush=True)
         t0 = time.time()
+        run_dir = Path(_load_cfg(args.config)["output_dir"]) / f"g3_{datetime.now(timezone.utc):%Y%m%dT%H%M%S}_{i:03d}"
         cmd = [sys.executable, this, "--config", args.config, "--out", str(out_path),
-               "--override-json", json.dumps(ov)]
+               "--override-json", json.dumps(ov), "--run-dir", str(run_dir)]
         if args.keep_work:
             cmd.append("--keep-work")
         rc = subprocess.run(cmd).returncode
+        if not args.keep_work:
+            _cleanup_run_dir(run_dir)  # 자식이 끝나 파일이 풀린 뒤에 지운다
         if rc != 0:
             n_fail += 1
             print(f"  !! 비정상 종료 rc={rc} ({time.time() - t0:.1f}초) - 이 조합은 CSV 에 안 남았을 수 있음", flush=True)
