@@ -81,7 +81,13 @@ def grid_lr_n50(lrs=DEFAULT_LRS, seeds=DEFAULT_SEEDS, **_):
     return _grid((50,), lrs, seeds)
 
 
-_GRID_FUNCS = {"smoke": grid_smoke, "repeat3": grid_repeat3, "lr_n10": grid_lr_n10, "lr_n50": grid_lr_n50}
+def grid_lr_all(lrs=(5e-5,), seeds=(42, 43, 44), **_):  # 2026-11-20 lr_all
+    """reference 전체(N=전체) 학습. 소요 시간과 메모리는 측정 전이라 기본은 lr 하나, seed 3개의 탐침이다."""
+    return [dict(lr=lr, seed=s, epochs=10, train_n_per_type=None) for s in seeds for lr in lrs]
+
+
+_GRID_FUNCS = {"smoke": grid_smoke, "repeat3": grid_repeat3, "lr_n10": grid_lr_n10, "lr_n50": grid_lr_n50,
+               "lr_all": grid_lr_all}
 
 
 # ---------------------------------------------------------------------------
