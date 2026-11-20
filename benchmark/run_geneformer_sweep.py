@@ -86,8 +86,23 @@ def grid_lr_all(lrs=(5e-5,), seeds=(42, 43, 44), **_):  # 2026-11-20 lr_all
     return [dict(lr=lr, seed=s, epochs=10, train_n_per_type=None) for s in seeds for lr in lrs]
 
 
+# 2026-11-20 memlever
+_MEMLEVER_VARIANTS = (
+    dict(),                                      # 기준: 배치 8, 분할/체크포인팅 없음
+    dict(gradient_checkpointing=True),           # 체크포인팅(배치 8)
+    dict(batch_size=4, grad_accum_steps=2),      # 마이크로 배치 4 x 누적 2 (유효 배치 8)
+    dict(batch_size=2, grad_accum_steps=4),      # 마이크로 배치 2 x 누적 4 (유효 배치 8)
+)
+
+
+def grid_memlever(lrs=(5e-5,), seeds=(44, 46), **_):
+    """메모리 절감 수단 동등성/메모리 시험. N=10, seed 44(finetune peak 최대)와 46(최소) 기준."""
+    return [dict(lr=lr, seed=s, epochs=10, train_n_per_type=10, **v)
+            for s in seeds for v in _MEMLEVER_VARIANTS for lr in lrs]
+
+
 _GRID_FUNCS = {"smoke": grid_smoke, "repeat3": grid_repeat3, "lr_n10": grid_lr_n10, "lr_n50": grid_lr_n50,
-               "lr_all": grid_lr_all}
+               "lr_all": grid_lr_all, "memlever": grid_memlever}
 
 
 # ---------------------------------------------------------------------------
@@ -202,10 +217,12 @@ def run_one(cfg_base, override, csv_path, keep_work=False, run_dir=None, defer_c
         precision=cfg.get("precision", "fp32"),
         micro_batch_size=cfg.get("batch_size"),
         grad_accum_steps=cfg.get("grad_accum_steps", ""),
-        activation_checkpointing=False,
+        activation_checkpointing=bool(cfg.get("gradient_checkpointing", False)),
         lr=cfg.get("lr"), seed=seed,
         **env, **blog.gpu_fields(),
     )
+    if "effective_batch_size" in blog.RUN_LOG_COLUMNS:
+        rk["effective_batch_size"] = int(cfg.get("batch_size") or 0) * int(cfg.get("grad_accum_steps") or 1)
     notes = [f"n_per_type={n_per_type}", f"epochs={cfg.get('epochs')}", "input=expm1 근사",
              f"gpu_uuid={_gpu_uuid()}", f"cuda_visible={os.environ.get('CUDA_VISIBLE_DEVICES', '')}"]
     if os.environ.get("SCFM_HOST"):

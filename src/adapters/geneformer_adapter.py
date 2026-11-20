@@ -142,6 +142,12 @@ class GeneformerAdapter(ModelAdapter):
         }
         if cfg.get("lr") is not None:
             args["learning_rate"] = float(cfg["lr"])
+        # 2026-11-20 memlever: 메모리 절감 수단(기본 꺼짐 -> 기존 설정의 동작은 그대로)
+        if cfg.get("gradient_checkpointing"):
+            args["gradient_checkpointing"] = True
+        _accum = int(cfg.get("grad_accum_steps") or 1)
+        if _accum > 1:
+            args["gradient_accumulation_steps"] = _accum
         return args
 
     # ------------------------------------------------------------------
