@@ -101,8 +101,15 @@ def grid_memlever(lrs=(5e-5,), seeds=(44, 46), **_):
             for s in seeds for v in _MEMLEVER_VARIANTS for lr in lrs]
 
 
+# 2026-11-20 memlever_all
+def grid_memlever_all(lrs=(5e-5,), seeds=(42,), **_):
+    """N=전체 + gradient checkpointing. 기존 lr_all(같은 lr, seed)과 같은 학습 셀이라 예측을 셀 단위로 비교할 수 있다."""
+    return [dict(lr=lr, seed=s, epochs=10, train_n_per_type=None, gradient_checkpointing=True)
+            for s in seeds for lr in lrs]
+
+
 _GRID_FUNCS = {"smoke": grid_smoke, "repeat3": grid_repeat3, "lr_n10": grid_lr_n10, "lr_n50": grid_lr_n50,
-               "lr_all": grid_lr_all, "memlever": grid_memlever}
+               "lr_all": grid_lr_all, "memlever": grid_memlever, "memlever_all": grid_memlever_all}
 
 
 # ---------------------------------------------------------------------------
