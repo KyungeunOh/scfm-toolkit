@@ -108,8 +108,15 @@ def grid_memlever_all(lrs=(5e-5,), seeds=(42,), **_):
             for s in seeds for lr in lrs]
 
 
+# 2026-11-21 cardfit_all
+def grid_cardfit_all(lrs=(5e-5,), seeds=(42,), **_):
+    """N=전체에서 기준과 체크포인팅을 한 카드에서 차례로. 기존 lr_all(같은 lr, seed)과 같은 학습 셀이다."""
+    return [dict(lr=lr, seed=s, epochs=10, train_n_per_type=None, **v)
+            for s in seeds for v in (dict(), dict(gradient_checkpointing=True)) for lr in lrs]
+
+
 _GRID_FUNCS = {"smoke": grid_smoke, "repeat3": grid_repeat3, "lr_n10": grid_lr_n10, "lr_n50": grid_lr_n50,
-               "lr_all": grid_lr_all, "memlever": grid_memlever, "memlever_all": grid_memlever_all}
+               "lr_all": grid_lr_all, "memlever": grid_memlever, "memlever_all": grid_memlever_all, "cardfit_all": grid_cardfit_all}
 
 
 # ---------------------------------------------------------------------------
