@@ -233,6 +233,22 @@ class GeneformerAdapter(ModelAdapter):
         """
         from scipy.sparse import issparse
 
+        # 2026-12 train_n_per_type: sweep(benchmark/run_geneformer_sweep.py subsample())와 같은 선택을 한다.
+        # celltype_id 는 전체 adata 의 라벨 category 코드이며, 서브샘플 전에 만들어 id 가 id2type 과 일치하게 한다
+        # (anndata 가 .copy() 에서 안 쓰는 category 를 지우면 코드가 바뀔 수 있어 명시적 정수 열로 둔다).
+        ct_col = cfg["celltype_col"]
+        adata.obs["celltype_id"] = adata.obs[ct_col].astype("category").cat.codes.to_numpy()
+        n_per_type = cfg.get("train_n_per_type")
+        if n_per_type:
+            from adapters.subsample_utils import stratified_subsample_indices
+            batch = adata.obs["str_batch"].astype(str).to_numpy()
+            ref_idx = np.flatnonzero(batch == "0")
+            qry_idx = np.flatnonzero(batch == "1")
+            sel = stratified_subsample_indices(
+                adata.obs["celltype_id"].to_numpy()[ref_idx], int(n_per_type), int(cfg.get("seed", 42)))
+            adata = adata[np.sort(np.concatenate([ref_idx[sel], qry_idx]))].copy()
+            logger.info(f"train_n_per_type={n_per_type}: reference {len(ref_idx)} -> {len(sel)} 셀 (query {len(qry_idx)} 전체)")
+
         if not cfg.get("data_is_raw", True):
             # Geneformer 는 (count / n_counts * 1e4 / 유전자별 median)의 순위로 토큰화한다 (tokenizer.py tokenize_anndata).
             # n_counts 는 세포 안 모든 유전자에 같은 상수를 곱하므로 순위에 영향이 없지만, 로그 변환은 영향이 있다.
@@ -271,8 +287,8 @@ class GeneformerAdapter(ModelAdapter):
 
         base.py 계약상 반환 dict는 len()이 되는 'train_loader'/'valid_loader'를
         포함해야 하는데(run.py 진행 로그용), Geneformer의 Classifier.train_all_data()는
-        내부적으로 별도 validation split을 만들지 않는다 - 그래서 두 키 모두 동일한
-        reference labeled Dataset을 가리키는 자리채움이다. 실제 학습은
+        내부적으로 별도 validation split을 만들지 않는다 - 그래서 valid_loader는 None이다
+        (2026-12 변경: 이전에는 train_loader와 같은 Dataset 자리채움이었다). 실제 학습은
         prepared_train_file 경로 쪽 파일을 참조해서 이뤄진다 (finetune() 참고).
         """
         from datasets import load_from_disk
@@ -366,9 +382,19 @@ class GeneformerAdapter(ModelAdapter):
             f"labeled={len(load_from_disk(str(prepared_query_file)))}"
         )
 
+        # 2026-12: 실제 학습에 들어가는 reference 의 클래스별 세포 수(rare_report 의 n_train 근거, sweep 의 train_counts 와 같은 정의)
+        train_label_counts = None
+        if "celltype_id" in adata.obs.columns and "str_batch" in adata.obs.columns:
+            _ref = adata.obs["str_batch"].astype(str).to_numpy() == "0"
+            _u, _c = np.unique(adata.obs["celltype_id"].to_numpy()[_ref], return_counts=True)
+            train_label_counts = {int(k): int(v) for k, v in zip(_u, _c)}
+
         return {
             "train_loader": train_dataset,
-            "valid_loader": train_dataset,  # 위 docstring 참고: 별도 valid split 없음
+            # 2026-12: 별도 valid split 이 없으므로 None (이전에는 train_dataset 자리채움이라 run.py 완료 문구가
+            # "best validation epoch"라고 잘못 나왔다).
+            "valid_loader": None,
+            "train_label_counts": train_label_counts,
             "classifier": classifier,
             "work_dir": work_dir,
             "id_class_dict_file": id_class_dict_file,
