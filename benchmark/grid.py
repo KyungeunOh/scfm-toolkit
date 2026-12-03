@@ -897,3 +897,27 @@ def scfoundation_lr_all_lower_grid(seeds=(42, 43, 44), epochs=10):
 def scfoundation_ckpt_more_grid(epochs=10):
     """ckpt_check(seed 42) 통과 후 seed 43, 44 추가."""
     return scfoundation_ckpt_check_grid(seeds=(43, 44), epochs=epochs)
+
+
+# 2026-12-03 lr_all_edge: N=전체에서 규칙이 고른 lr이 격자 하한인 3칸의 한 단계 아래 lr (seed 5개, 15 run).
+# freeze 3e-4 -> 1e-4, 2-block 3e-5 -> 1e-5, 4-block 3e-5 -> 1e-5 (full은 1e-5, 3e-6이 이미 있어 제외).
+_LR_ALL_EDGE_SPECS = (
+    (0, (1e-4,)),
+    (2, (1e-5,)),
+    (4, (1e-5,)),
+)
+
+
+def scfoundation_lr_all_edge_grid(seeds=(42, 43, 44, 45, 46), epochs=10):
+    base = scfoundation_subsample_all_grid(seeds=seeds, epochs=epochs)
+    out = []
+    for s in seeds:
+        for u, lrs in _LR_ALL_EDGE_SPECS:
+            cs = [c for c in base if c["seed"] == s and c["scfoundation_unfrozen_layers"] == u]
+            assert len(cs) == 1, (s, u, len(cs))
+            for lr in lrs:
+                c = dict(cs[0], lr=lr)
+                if u > 0:
+                    c["bn_recalibrate"] = True
+                out.append(c)
+    return out
