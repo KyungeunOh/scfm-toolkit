@@ -151,8 +151,16 @@ def _run_finetune_step(adapter, model, prepared, cfg, device, output_dir):
     output_dir.mkdir(parents=True, exist_ok=True)
     finetuned_path = output_dir / adapter.finetuned_model_name
     adapter.save_finetuned_model(model, finetuned_path)
+    # 2026-12: 문구가 고정이라 검증 분할 없이 학습한 경로(scFoundation train_n_per_type 등)에서도
+    # "best validation epoch"라고 나오던 것을 수정. prepared에 valid_loader 키가 있고 값이 있을 때만 그렇게 말한다.
+    if prepared.get("valid_loader") is not None:
+        _how = "best validation epoch 가중치 적용"
+    elif "valid_loader" in prepared:
+        _how = "검증 분할 없이 학습해 마지막 epoch 가중치 사용"
+    else:
+        _how = "가중치 선택 방식은 모델별 규칙을 따름"
     _step_done(
-        f"fine-tuning 완료 (best validation epoch 가중치 적용), 저장: {finetuned_path.name} "
+        f"fine-tuning 완료 ({_how}), 저장: {finetuned_path.name} "
         f"— 다음 실행에서 finetuned_model_path: {finetuned_path} 로 재사용 가능"
     )
     return model
