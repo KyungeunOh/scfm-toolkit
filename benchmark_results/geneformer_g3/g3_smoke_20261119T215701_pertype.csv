@@ -1,0 +1,19 @@
+run_id,scope,n_per_type,seed,epochs,micro_batch_size,lr,celltype,n_train,support,n_pred,precision,recall,f1
+20261119T125703708203,full_ft,10,42,1,8,5e-05,PVALB-expressing interneuron,10,6,3,1.0,0.5,0.6667
+20261119T125703708203,full_ft,10,42,1,8,5e-05,SST-expressing interneuron,10,3,0,0.0,0.0,0.0
+20261119T125703708203,full_ft,10,42,1,8,5e-05,SV2C-expressing interneuron,10,3,0,0.0,0.0,0.0
+20261119T125703708203,full_ft,10,42,1,8,5e-05,VIP-expressing interneuron,10,4,10,0.2,0.5,0.2857
+20261119T125703708203,full_ft,10,42,1,8,5e-05,astrocyte,10,18,26,0.6923,1.0,0.8182
+20261119T125703708203,full_ft,10,42,1,8,5e-05,cortical layer 2-3 excitatory neuron A,10,2,2,0.5,0.5,0.5
+20261119T125703708203,full_ft,10,42,1,8,5e-05,cortical layer 2-3 excitatory neuron B,10,25,0,0.0,0.0,0.0
+20261119T125703708203,full_ft,10,42,1,8,5e-05,cortical layer 4 excitatory neuron,10,5,0,0.0,0.0,0.0
+20261119T125703708203,full_ft,10,42,1,8,5e-05,cortical layer 5-6 excitatory neuron,10,14,51,0.2549,0.9286,0.4
+20261119T125703708203,full_ft,10,42,1,8,5e-05,endothelial cell,10,2,0,0.0,0.0,0.0
+20261119T125703708203,full_ft,10,42,1,8,5e-05,microglial cell,4,1,0,0.0,0.0,0.0
+20261119T125703708203,full_ft,10,42,1,8,5e-05,mixed excitatory neuron,10,0,1,0.0,0.0,0.0
+20261119T125703708203,full_ft,10,42,1,8,5e-05,mixed glial cell?,10,5,1,1.0,0.2,0.3333
+20261119T125703708203,full_ft,10,42,1,8,5e-05,oligodendrocyte A,10,2,4,0.5,1.0,0.6667
+20261119T125703708203,full_ft,10,42,1,8,5e-05,oligodendrocyte C,3,0,0,0.0,0.0,0.0
+20261119T125703708203,full_ft,10,42,1,8,5e-05,oligodendrocyte precursor cell,10,7,2,1.0,0.2857,0.4444
+20261119T125703708203,full_ft,10,42,1,8,5e-05,phagocyte,3,0,0,0.0,0.0,0.0
+20261119T125703708203,full_ft,10,42,1,8,5e-05,pyramidal neuron?,10,3,0,0.0,0.0,0.0

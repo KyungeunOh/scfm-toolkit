@@ -1,0 +1,433 @@
+run_id,scope,n_per_type,seed,true_type,pred_type,n
+20261119T154126087394,full_ft,10,42,PVALB-expressing interneuron,PVALB-expressing interneuron,754
+20261119T154126087394,full_ft,10,42,PVALB-expressing interneuron,SST-expressing interneuron,104
+20261119T154126087394,full_ft,10,42,PVALB-expressing interneuron,SV2C-expressing interneuron,11
+20261119T154126087394,full_ft,10,42,PVALB-expressing interneuron,VIP-expressing interneuron,1
+20261119T154126087394,full_ft,10,42,PVALB-expressing interneuron,endothelial cell,1
+20261119T154126087394,full_ft,10,42,PVALB-expressing interneuron,microglial cell,1
+20261119T154126087394,full_ft,10,42,PVALB-expressing interneuron,mixed glial cell?,4
+20261119T154126087394,full_ft,10,42,PVALB-expressing interneuron,oligodendrocyte precursor cell,1
+20261119T154126087394,full_ft,10,42,PVALB-expressing interneuron,pyramidal neuron?,1
+20261119T154126087394,full_ft,10,42,SST-expressing interneuron,PVALB-expressing interneuron,8
+20261119T154126087394,full_ft,10,42,SST-expressing interneuron,SST-expressing interneuron,247
+20261119T154126087394,full_ft,10,42,SST-expressing interneuron,SV2C-expressing interneuron,2
+20261119T154126087394,full_ft,10,42,SST-expressing interneuron,astrocyte,1
+20261119T154126087394,full_ft,10,42,SV2C-expressing interneuron,PVALB-expressing interneuron,2
+20261119T154126087394,full_ft,10,42,SV2C-expressing interneuron,SST-expressing interneuron,4
+20261119T154126087394,full_ft,10,42,SV2C-expressing interneuron,SV2C-expressing interneuron,327
+20261119T154126087394,full_ft,10,42,SV2C-expressing interneuron,VIP-expressing interneuron,6
+20261119T154126087394,full_ft,10,42,SV2C-expressing interneuron,mixed glial cell?,3
+20261119T154126087394,full_ft,10,42,SV2C-expressing interneuron,oligodendrocyte precursor cell,2
+20261119T154126087394,full_ft,10,42,VIP-expressing interneuron,PVALB-expressing interneuron,1
+20261119T154126087394,full_ft,10,42,VIP-expressing interneuron,SST-expressing interneuron,13
+20261119T154126087394,full_ft,10,42,VIP-expressing interneuron,SV2C-expressing interneuron,31
+20261119T154126087394,full_ft,10,42,VIP-expressing interneuron,VIP-expressing interneuron,1092
+20261119T154126087394,full_ft,10,42,VIP-expressing interneuron,astrocyte,4
+20261119T154126087394,full_ft,10,42,VIP-expressing interneuron,cortical layer 4 excitatory neuron,1
+20261119T154126087394,full_ft,10,42,VIP-expressing interneuron,endothelial cell,1
+20261119T154126087394,full_ft,10,42,VIP-expressing interneuron,mixed glial cell?,10
+20261119T154126087394,full_ft,10,42,VIP-expressing interneuron,oligodendrocyte C,1
+20261119T154126087394,full_ft,10,42,VIP-expressing interneuron,oligodendrocyte precursor cell,4
+20261119T154126087394,full_ft,10,42,astrocyte,astrocyte,1321
+20261119T154126087394,full_ft,10,42,astrocyte,cortical layer 5-6 excitatory neuron,1
+20261119T154126087394,full_ft,10,42,astrocyte,endothelial cell,2
+20261119T154126087394,full_ft,10,42,astrocyte,mixed excitatory neuron,1
+20261119T154126087394,full_ft,10,42,astrocyte,mixed glial cell?,3
+20261119T154126087394,full_ft,10,42,astrocyte,oligodendrocyte C,2
+20261119T154126087394,full_ft,10,42,cortical layer 2-3 excitatory neuron A,PVALB-expressing interneuron,2
+20261119T154126087394,full_ft,10,42,cortical layer 2-3 excitatory neuron A,cortical layer 2-3 excitatory neuron A,121
+20261119T154126087394,full_ft,10,42,cortical layer 2-3 excitatory neuron A,cortical layer 2-3 excitatory neuron B,107
+20261119T154126087394,full_ft,10,42,cortical layer 2-3 excitatory neuron A,cortical layer 4 excitatory neuron,11
+20261119T154126087394,full_ft,10,42,cortical layer 2-3 excitatory neuron A,cortical layer 5-6 excitatory neuron,30
+20261119T154126087394,full_ft,10,42,cortical layer 2-3 excitatory neuron A,mixed excitatory neuron,39
+20261119T154126087394,full_ft,10,42,cortical layer 2-3 excitatory neuron A,mixed glial cell?,1
+20261119T154126087394,full_ft,10,42,cortical layer 2-3 excitatory neuron A,oligodendrocyte C,2
+20261119T154126087394,full_ft,10,42,cortical layer 2-3 excitatory neuron A,oligodendrocyte precursor cell,1
+20261119T154126087394,full_ft,10,42,cortical layer 2-3 excitatory neuron B,PVALB-expressing interneuron,1
+20261119T154126087394,full_ft,10,42,cortical layer 2-3 excitatory neuron B,SST-expressing interneuron,2
+20261119T154126087394,full_ft,10,42,cortical layer 2-3 excitatory neuron B,VIP-expressing interneuron,4
+20261119T154126087394,full_ft,10,42,cortical layer 2-3 excitatory neuron B,astrocyte,3
+20261119T154126087394,full_ft,10,42,cortical layer 2-3 excitatory neuron B,cortical layer 2-3 excitatory neuron A,238
+20261119T154126087394,full_ft,10,42,cortical layer 2-3 excitatory neuron B,cortical layer 2-3 excitatory neuron B,1364
+20261119T154126087394,full_ft,10,42,cortical layer 2-3 excitatory neuron B,cortical layer 4 excitatory neuron,86
+20261119T154126087394,full_ft,10,42,cortical layer 2-3 excitatory neuron B,cortical layer 5-6 excitatory neuron,61
+20261119T154126087394,full_ft,10,42,cortical layer 2-3 excitatory neuron B,endothelial cell,1
+20261119T154126087394,full_ft,10,42,cortical layer 2-3 excitatory neuron B,microglial cell,4
+20261119T154126087394,full_ft,10,42,cortical layer 2-3 excitatory neuron B,mixed excitatory neuron,312
+20261119T154126087394,full_ft,10,42,cortical layer 2-3 excitatory neuron B,mixed glial cell?,13
+20261119T154126087394,full_ft,10,42,cortical layer 2-3 excitatory neuron B,oligodendrocyte C,34
+20261119T154126087394,full_ft,10,42,cortical layer 2-3 excitatory neuron B,oligodendrocyte precursor cell,3
+20261119T154126087394,full_ft,10,42,cortical layer 2-3 excitatory neuron B,pyramidal neuron?,52
+20261119T154126087394,full_ft,10,42,cortical layer 4 excitatory neuron,PVALB-expressing interneuron,3
+20261119T154126087394,full_ft,10,42,cortical layer 4 excitatory neuron,VIP-expressing interneuron,1
+20261119T154126087394,full_ft,10,42,cortical layer 4 excitatory neuron,astrocyte,3
+20261119T154126087394,full_ft,10,42,cortical layer 4 excitatory neuron,cortical layer 2-3 excitatory neuron A,18
+20261119T154126087394,full_ft,10,42,cortical layer 4 excitatory neuron,cortical layer 2-3 excitatory neuron B,16
+20261119T154126087394,full_ft,10,42,cortical layer 4 excitatory neuron,cortical layer 4 excitatory neuron,1143
+20261119T154126087394,full_ft,10,42,cortical layer 4 excitatory neuron,cortical layer 5-6 excitatory neuron,178
+20261119T154126087394,full_ft,10,42,cortical layer 4 excitatory neuron,endothelial cell,1
+20261119T154126087394,full_ft,10,42,cortical layer 4 excitatory neuron,microglial cell,1
+20261119T154126087394,full_ft,10,42,cortical layer 4 excitatory neuron,mixed excitatory neuron,48
+20261119T154126087394,full_ft,10,42,cortical layer 4 excitatory neuron,mixed glial cell?,11
+20261119T154126087394,full_ft,10,42,cortical layer 4 excitatory neuron,oligodendrocyte C,25
+20261119T154126087394,full_ft,10,42,cortical layer 4 excitatory neuron,oligodendrocyte precursor cell,1
+20261119T154126087394,full_ft,10,42,cortical layer 4 excitatory neuron,pyramidal neuron?,55
+20261119T154126087394,full_ft,10,42,cortical layer 5-6 excitatory neuron,PVALB-expressing interneuron,2
+20261119T154126087394,full_ft,10,42,cortical layer 5-6 excitatory neuron,SST-expressing interneuron,4
+20261119T154126087394,full_ft,10,42,cortical layer 5-6 excitatory neuron,VIP-expressing interneuron,15
+20261119T154126087394,full_ft,10,42,cortical layer 5-6 excitatory neuron,astrocyte,10
+20261119T154126087394,full_ft,10,42,cortical layer 5-6 excitatory neuron,cortical layer 2-3 excitatory neuron A,76
+20261119T154126087394,full_ft,10,42,cortical layer 5-6 excitatory neuron,cortical layer 2-3 excitatory neuron B,72
+20261119T154126087394,full_ft,10,42,cortical layer 5-6 excitatory neuron,cortical layer 4 excitatory neuron,177
+20261119T154126087394,full_ft,10,42,cortical layer 5-6 excitatory neuron,cortical layer 5-6 excitatory neuron,1219
+20261119T154126087394,full_ft,10,42,cortical layer 5-6 excitatory neuron,mixed excitatory neuron,109
+20261119T154126087394,full_ft,10,42,cortical layer 5-6 excitatory neuron,mixed glial cell?,15
+20261119T154126087394,full_ft,10,42,cortical layer 5-6 excitatory neuron,oligodendrocyte C,18
+20261119T154126087394,full_ft,10,42,cortical layer 5-6 excitatory neuron,oligodendrocyte precursor cell,6
+20261119T154126087394,full_ft,10,42,cortical layer 5-6 excitatory neuron,pyramidal neuron?,9
+20261119T154126087394,full_ft,10,42,endothelial cell,endothelial cell,169
+20261119T154126087394,full_ft,10,42,endothelial cell,mixed glial cell?,1
+20261119T154126087394,full_ft,10,42,microglial cell,cortical layer 2-3 excitatory neuron B,1
+20261119T154126087394,full_ft,10,42,microglial cell,endothelial cell,2
+20261119T154126087394,full_ft,10,42,microglial cell,microglial cell,107
+20261119T154126087394,full_ft,10,42,microglial cell,mixed excitatory neuron,1
+20261119T154126087394,full_ft,10,42,microglial cell,mixed glial cell?,1
+20261119T154126087394,full_ft,10,42,microglial cell,phagocyte,5
+20261119T154126087394,full_ft,10,42,microglial cell,pyramidal neuron?,1
+20261119T154126087394,full_ft,10,42,mixed excitatory neuron,PVALB-expressing interneuron,1
+20261119T154126087394,full_ft,10,42,mixed excitatory neuron,VIP-expressing interneuron,2
+20261119T154126087394,full_ft,10,42,mixed excitatory neuron,cortical layer 2-3 excitatory neuron A,15
+20261119T154126087394,full_ft,10,42,mixed excitatory neuron,cortical layer 2-3 excitatory neuron B,5
+20261119T154126087394,full_ft,10,42,mixed excitatory neuron,cortical layer 4 excitatory neuron,29
+20261119T154126087394,full_ft,10,42,mixed excitatory neuron,cortical layer 5-6 excitatory neuron,46
+20261119T154126087394,full_ft,10,42,mixed excitatory neuron,mixed excitatory neuron,63
+20261119T154126087394,full_ft,10,42,mixed excitatory neuron,mixed glial cell?,7
+20261119T154126087394,full_ft,10,42,mixed excitatory neuron,oligodendrocyte C,5
+20261119T154126087394,full_ft,10,42,mixed excitatory neuron,pyramidal neuron?,12
+20261119T154126087394,full_ft,10,42,mixed glial cell?,SV2C-expressing interneuron,1
+20261119T154126087394,full_ft,10,42,mixed glial cell?,astrocyte,57
+20261119T154126087394,full_ft,10,42,mixed glial cell?,mixed glial cell?,487
+20261119T154126087394,full_ft,10,42,mixed glial cell?,oligodendrocyte A,21
+20261119T154126087394,full_ft,10,42,mixed glial cell?,oligodendrocyte C,3
+20261119T154126087394,full_ft,10,42,mixed glial cell?,oligodendrocyte precursor cell,2
+20261119T154126087394,full_ft,10,42,mixed glial cell?,phagocyte,2
+20261119T154126087394,full_ft,10,42,oligodendrocyte A,mixed glial cell?,17
+20261119T154126087394,full_ft,10,42,oligodendrocyte A,oligodendrocyte A,1198
+20261119T154126087394,full_ft,10,42,oligodendrocyte A,phagocyte,1
+20261119T154126087394,full_ft,10,42,oligodendrocyte C,PVALB-expressing interneuron,3
+20261119T154126087394,full_ft,10,42,oligodendrocyte C,cortical layer 5-6 excitatory neuron,2
+20261119T154126087394,full_ft,10,42,oligodendrocyte C,mixed glial cell?,7
+20261119T154126087394,full_ft,10,42,oligodendrocyte C,oligodendrocyte A,2
+20261119T154126087394,full_ft,10,42,oligodendrocyte C,oligodendrocyte C,17
+20261119T154126087394,full_ft,10,42,oligodendrocyte C,pyramidal neuron?,3
+20261119T154126087394,full_ft,10,42,oligodendrocyte precursor cell,astrocyte,15
+20261119T154126087394,full_ft,10,42,oligodendrocyte precursor cell,cortical layer 2-3 excitatory neuron B,3
+20261119T154126087394,full_ft,10,42,oligodendrocyte precursor cell,cortical layer 5-6 excitatory neuron,2
+20261119T154126087394,full_ft,10,42,oligodendrocyte precursor cell,endothelial cell,1
+20261119T154126087394,full_ft,10,42,oligodendrocyte precursor cell,microglial cell,3
+20261119T154126087394,full_ft,10,42,oligodendrocyte precursor cell,mixed glial cell?,47
+20261119T154126087394,full_ft,10,42,oligodendrocyte precursor cell,oligodendrocyte C,2
+20261119T154126087394,full_ft,10,42,oligodendrocyte precursor cell,oligodendrocyte precursor cell,792
+20261119T154126087394,full_ft,10,42,oligodendrocyte precursor cell,pyramidal neuron?,1
+20261119T154126087394,full_ft,10,42,phagocyte,microglial cell,2
+20261119T154126087394,full_ft,10,42,phagocyte,mixed glial cell?,17
+20261119T154126087394,full_ft,10,42,phagocyte,oligodendrocyte A,19
+20261119T154126087394,full_ft,10,42,phagocyte,phagocyte,44
+20261119T154126087394,full_ft,10,42,pyramidal neuron?,PVALB-expressing interneuron,13
+20261119T154126087394,full_ft,10,42,pyramidal neuron?,SST-expressing interneuron,3
+20261119T154126087394,full_ft,10,42,pyramidal neuron?,SV2C-expressing interneuron,4
+20261119T154126087394,full_ft,10,42,pyramidal neuron?,VIP-expressing interneuron,6
+20261119T154126087394,full_ft,10,42,pyramidal neuron?,cortical layer 2-3 excitatory neuron B,5
+20261119T154126087394,full_ft,10,42,pyramidal neuron?,cortical layer 4 excitatory neuron,13
+20261119T154126087394,full_ft,10,42,pyramidal neuron?,cortical layer 5-6 excitatory neuron,23
+20261119T154126087394,full_ft,10,42,pyramidal neuron?,mixed excitatory neuron,67
+20261119T154126087394,full_ft,10,42,pyramidal neuron?,oligodendrocyte C,4
+20261119T154126087394,full_ft,10,42,pyramidal neuron?,pyramidal neuron?,390
+20261119T155030149169,full_ft,10,42,PVALB-expressing interneuron,PVALB-expressing interneuron,754
+20261119T155030149169,full_ft,10,42,PVALB-expressing interneuron,SST-expressing interneuron,104
+20261119T155030149169,full_ft,10,42,PVALB-expressing interneuron,SV2C-expressing interneuron,11
+20261119T155030149169,full_ft,10,42,PVALB-expressing interneuron,VIP-expressing interneuron,1
+20261119T155030149169,full_ft,10,42,PVALB-expressing interneuron,endothelial cell,1
+20261119T155030149169,full_ft,10,42,PVALB-expressing interneuron,microglial cell,1
+20261119T155030149169,full_ft,10,42,PVALB-expressing interneuron,mixed glial cell?,4
+20261119T155030149169,full_ft,10,42,PVALB-expressing interneuron,oligodendrocyte precursor cell,1
+20261119T155030149169,full_ft,10,42,PVALB-expressing interneuron,pyramidal neuron?,1
+20261119T155030149169,full_ft,10,42,SST-expressing interneuron,PVALB-expressing interneuron,8
+20261119T155030149169,full_ft,10,42,SST-expressing interneuron,SST-expressing interneuron,247
+20261119T155030149169,full_ft,10,42,SST-expressing interneuron,SV2C-expressing interneuron,2
+20261119T155030149169,full_ft,10,42,SST-expressing interneuron,astrocyte,1
+20261119T155030149169,full_ft,10,42,SV2C-expressing interneuron,PVALB-expressing interneuron,2
+20261119T155030149169,full_ft,10,42,SV2C-expressing interneuron,SST-expressing interneuron,4
+20261119T155030149169,full_ft,10,42,SV2C-expressing interneuron,SV2C-expressing interneuron,327
+20261119T155030149169,full_ft,10,42,SV2C-expressing interneuron,VIP-expressing interneuron,6
+20261119T155030149169,full_ft,10,42,SV2C-expressing interneuron,mixed glial cell?,3
+20261119T155030149169,full_ft,10,42,SV2C-expressing interneuron,oligodendrocyte precursor cell,2
+20261119T155030149169,full_ft,10,42,VIP-expressing interneuron,PVALB-expressing interneuron,1
+20261119T155030149169,full_ft,10,42,VIP-expressing interneuron,SST-expressing interneuron,13
+20261119T155030149169,full_ft,10,42,VIP-expressing interneuron,SV2C-expressing interneuron,31
+20261119T155030149169,full_ft,10,42,VIP-expressing interneuron,VIP-expressing interneuron,1092
+20261119T155030149169,full_ft,10,42,VIP-expressing interneuron,astrocyte,4
+20261119T155030149169,full_ft,10,42,VIP-expressing interneuron,cortical layer 4 excitatory neuron,1
+20261119T155030149169,full_ft,10,42,VIP-expressing interneuron,endothelial cell,1
+20261119T155030149169,full_ft,10,42,VIP-expressing interneuron,mixed glial cell?,10
+20261119T155030149169,full_ft,10,42,VIP-expressing interneuron,oligodendrocyte C,1
+20261119T155030149169,full_ft,10,42,VIP-expressing interneuron,oligodendrocyte precursor cell,4
+20261119T155030149169,full_ft,10,42,astrocyte,astrocyte,1321
+20261119T155030149169,full_ft,10,42,astrocyte,cortical layer 5-6 excitatory neuron,1
+20261119T155030149169,full_ft,10,42,astrocyte,endothelial cell,2
+20261119T155030149169,full_ft,10,42,astrocyte,mixed excitatory neuron,1
+20261119T155030149169,full_ft,10,42,astrocyte,mixed glial cell?,3
+20261119T155030149169,full_ft,10,42,astrocyte,oligodendrocyte C,2
+20261119T155030149169,full_ft,10,42,cortical layer 2-3 excitatory neuron A,PVALB-expressing interneuron,2
+20261119T155030149169,full_ft,10,42,cortical layer 2-3 excitatory neuron A,cortical layer 2-3 excitatory neuron A,121
+20261119T155030149169,full_ft,10,42,cortical layer 2-3 excitatory neuron A,cortical layer 2-3 excitatory neuron B,107
+20261119T155030149169,full_ft,10,42,cortical layer 2-3 excitatory neuron A,cortical layer 4 excitatory neuron,11
+20261119T155030149169,full_ft,10,42,cortical layer 2-3 excitatory neuron A,cortical layer 5-6 excitatory neuron,30
+20261119T155030149169,full_ft,10,42,cortical layer 2-3 excitatory neuron A,mixed excitatory neuron,39
+20261119T155030149169,full_ft,10,42,cortical layer 2-3 excitatory neuron A,mixed glial cell?,1
+20261119T155030149169,full_ft,10,42,cortical layer 2-3 excitatory neuron A,oligodendrocyte C,2
+20261119T155030149169,full_ft,10,42,cortical layer 2-3 excitatory neuron A,oligodendrocyte precursor cell,1
+20261119T155030149169,full_ft,10,42,cortical layer 2-3 excitatory neuron B,PVALB-expressing interneuron,1
+20261119T155030149169,full_ft,10,42,cortical layer 2-3 excitatory neuron B,SST-expressing interneuron,2
+20261119T155030149169,full_ft,10,42,cortical layer 2-3 excitatory neuron B,VIP-expressing interneuron,4
+20261119T155030149169,full_ft,10,42,cortical layer 2-3 excitatory neuron B,astrocyte,3
+20261119T155030149169,full_ft,10,42,cortical layer 2-3 excitatory neuron B,cortical layer 2-3 excitatory neuron A,238
+20261119T155030149169,full_ft,10,42,cortical layer 2-3 excitatory neuron B,cortical layer 2-3 excitatory neuron B,1364
+20261119T155030149169,full_ft,10,42,cortical layer 2-3 excitatory neuron B,cortical layer 4 excitatory neuron,86
+20261119T155030149169,full_ft,10,42,cortical layer 2-3 excitatory neuron B,cortical layer 5-6 excitatory neuron,61
+20261119T155030149169,full_ft,10,42,cortical layer 2-3 excitatory neuron B,endothelial cell,1
+20261119T155030149169,full_ft,10,42,cortical layer 2-3 excitatory neuron B,microglial cell,4
+20261119T155030149169,full_ft,10,42,cortical layer 2-3 excitatory neuron B,mixed excitatory neuron,312
+20261119T155030149169,full_ft,10,42,cortical layer 2-3 excitatory neuron B,mixed glial cell?,13
+20261119T155030149169,full_ft,10,42,cortical layer 2-3 excitatory neuron B,oligodendrocyte C,34
+20261119T155030149169,full_ft,10,42,cortical layer 2-3 excitatory neuron B,oligodendrocyte precursor cell,3
+20261119T155030149169,full_ft,10,42,cortical layer 2-3 excitatory neuron B,pyramidal neuron?,52
+20261119T155030149169,full_ft,10,42,cortical layer 4 excitatory neuron,PVALB-expressing interneuron,3
+20261119T155030149169,full_ft,10,42,cortical layer 4 excitatory neuron,VIP-expressing interneuron,1
+20261119T155030149169,full_ft,10,42,cortical layer 4 excitatory neuron,astrocyte,3
+20261119T155030149169,full_ft,10,42,cortical layer 4 excitatory neuron,cortical layer 2-3 excitatory neuron A,18
+20261119T155030149169,full_ft,10,42,cortical layer 4 excitatory neuron,cortical layer 2-3 excitatory neuron B,16
+20261119T155030149169,full_ft,10,42,cortical layer 4 excitatory neuron,cortical layer 4 excitatory neuron,1143
+20261119T155030149169,full_ft,10,42,cortical layer 4 excitatory neuron,cortical layer 5-6 excitatory neuron,178
+20261119T155030149169,full_ft,10,42,cortical layer 4 excitatory neuron,endothelial cell,1
+20261119T155030149169,full_ft,10,42,cortical layer 4 excitatory neuron,microglial cell,1
+20261119T155030149169,full_ft,10,42,cortical layer 4 excitatory neuron,mixed excitatory neuron,48
+20261119T155030149169,full_ft,10,42,cortical layer 4 excitatory neuron,mixed glial cell?,11
+20261119T155030149169,full_ft,10,42,cortical layer 4 excitatory neuron,oligodendrocyte C,25
+20261119T155030149169,full_ft,10,42,cortical layer 4 excitatory neuron,oligodendrocyte precursor cell,1
+20261119T155030149169,full_ft,10,42,cortical layer 4 excitatory neuron,pyramidal neuron?,55
+20261119T155030149169,full_ft,10,42,cortical layer 5-6 excitatory neuron,PVALB-expressing interneuron,2
+20261119T155030149169,full_ft,10,42,cortical layer 5-6 excitatory neuron,SST-expressing interneuron,4
+20261119T155030149169,full_ft,10,42,cortical layer 5-6 excitatory neuron,VIP-expressing interneuron,15
+20261119T155030149169,full_ft,10,42,cortical layer 5-6 excitatory neuron,astrocyte,10
+20261119T155030149169,full_ft,10,42,cortical layer 5-6 excitatory neuron,cortical layer 2-3 excitatory neuron A,76
+20261119T155030149169,full_ft,10,42,cortical layer 5-6 excitatory neuron,cortical layer 2-3 excitatory neuron B,72
+20261119T155030149169,full_ft,10,42,cortical layer 5-6 excitatory neuron,cortical layer 4 excitatory neuron,177
+20261119T155030149169,full_ft,10,42,cortical layer 5-6 excitatory neuron,cortical layer 5-6 excitatory neuron,1219
+20261119T155030149169,full_ft,10,42,cortical layer 5-6 excitatory neuron,mixed excitatory neuron,109
+20261119T155030149169,full_ft,10,42,cortical layer 5-6 excitatory neuron,mixed glial cell?,15
+20261119T155030149169,full_ft,10,42,cortical layer 5-6 excitatory neuron,oligodendrocyte C,18
+20261119T155030149169,full_ft,10,42,cortical layer 5-6 excitatory neuron,oligodendrocyte precursor cell,6
+20261119T155030149169,full_ft,10,42,cortical layer 5-6 excitatory neuron,pyramidal neuron?,9
+20261119T155030149169,full_ft,10,42,endothelial cell,endothelial cell,169
+20261119T155030149169,full_ft,10,42,endothelial cell,mixed glial cell?,1
+20261119T155030149169,full_ft,10,42,microglial cell,cortical layer 2-3 excitatory neuron B,1
+20261119T155030149169,full_ft,10,42,microglial cell,endothelial cell,2
+20261119T155030149169,full_ft,10,42,microglial cell,microglial cell,107
+20261119T155030149169,full_ft,10,42,microglial cell,mixed excitatory neuron,1
+20261119T155030149169,full_ft,10,42,microglial cell,mixed glial cell?,1
+20261119T155030149169,full_ft,10,42,microglial cell,phagocyte,5
+20261119T155030149169,full_ft,10,42,microglial cell,pyramidal neuron?,1
+20261119T155030149169,full_ft,10,42,mixed excitatory neuron,PVALB-expressing interneuron,1
+20261119T155030149169,full_ft,10,42,mixed excitatory neuron,VIP-expressing interneuron,2
+20261119T155030149169,full_ft,10,42,mixed excitatory neuron,cortical layer 2-3 excitatory neuron A,15
+20261119T155030149169,full_ft,10,42,mixed excitatory neuron,cortical layer 2-3 excitatory neuron B,5
+20261119T155030149169,full_ft,10,42,mixed excitatory neuron,cortical layer 4 excitatory neuron,29
+20261119T155030149169,full_ft,10,42,mixed excitatory neuron,cortical layer 5-6 excitatory neuron,46
+20261119T155030149169,full_ft,10,42,mixed excitatory neuron,mixed excitatory neuron,63
+20261119T155030149169,full_ft,10,42,mixed excitatory neuron,mixed glial cell?,7
+20261119T155030149169,full_ft,10,42,mixed excitatory neuron,oligodendrocyte C,5
+20261119T155030149169,full_ft,10,42,mixed excitatory neuron,pyramidal neuron?,12
+20261119T155030149169,full_ft,10,42,mixed glial cell?,SV2C-expressing interneuron,1
+20261119T155030149169,full_ft,10,42,mixed glial cell?,astrocyte,57
+20261119T155030149169,full_ft,10,42,mixed glial cell?,mixed glial cell?,487
+20261119T155030149169,full_ft,10,42,mixed glial cell?,oligodendrocyte A,21
+20261119T155030149169,full_ft,10,42,mixed glial cell?,oligodendrocyte C,3
+20261119T155030149169,full_ft,10,42,mixed glial cell?,oligodendrocyte precursor cell,2
+20261119T155030149169,full_ft,10,42,mixed glial cell?,phagocyte,2
+20261119T155030149169,full_ft,10,42,oligodendrocyte A,mixed glial cell?,17
+20261119T155030149169,full_ft,10,42,oligodendrocyte A,oligodendrocyte A,1198
+20261119T155030149169,full_ft,10,42,oligodendrocyte A,phagocyte,1
+20261119T155030149169,full_ft,10,42,oligodendrocyte C,PVALB-expressing interneuron,3
+20261119T155030149169,full_ft,10,42,oligodendrocyte C,cortical layer 5-6 excitatory neuron,2
+20261119T155030149169,full_ft,10,42,oligodendrocyte C,mixed glial cell?,7
+20261119T155030149169,full_ft,10,42,oligodendrocyte C,oligodendrocyte A,2
+20261119T155030149169,full_ft,10,42,oligodendrocyte C,oligodendrocyte C,17
+20261119T155030149169,full_ft,10,42,oligodendrocyte C,pyramidal neuron?,3
+20261119T155030149169,full_ft,10,42,oligodendrocyte precursor cell,astrocyte,15
+20261119T155030149169,full_ft,10,42,oligodendrocyte precursor cell,cortical layer 2-3 excitatory neuron B,3
+20261119T155030149169,full_ft,10,42,oligodendrocyte precursor cell,cortical layer 5-6 excitatory neuron,2
+20261119T155030149169,full_ft,10,42,oligodendrocyte precursor cell,endothelial cell,1
+20261119T155030149169,full_ft,10,42,oligodendrocyte precursor cell,microglial cell,3
+20261119T155030149169,full_ft,10,42,oligodendrocyte precursor cell,mixed glial cell?,47
+20261119T155030149169,full_ft,10,42,oligodendrocyte precursor cell,oligodendrocyte C,2
+20261119T155030149169,full_ft,10,42,oligodendrocyte precursor cell,oligodendrocyte precursor cell,792
+20261119T155030149169,full_ft,10,42,oligodendrocyte precursor cell,pyramidal neuron?,1
+20261119T155030149169,full_ft,10,42,phagocyte,microglial cell,2
+20261119T155030149169,full_ft,10,42,phagocyte,mixed glial cell?,17
+20261119T155030149169,full_ft,10,42,phagocyte,oligodendrocyte A,19
+20261119T155030149169,full_ft,10,42,phagocyte,phagocyte,44
+20261119T155030149169,full_ft,10,42,pyramidal neuron?,PVALB-expressing interneuron,13
+20261119T155030149169,full_ft,10,42,pyramidal neuron?,SST-expressing interneuron,3
+20261119T155030149169,full_ft,10,42,pyramidal neuron?,SV2C-expressing interneuron,4
+20261119T155030149169,full_ft,10,42,pyramidal neuron?,VIP-expressing interneuron,6
+20261119T155030149169,full_ft,10,42,pyramidal neuron?,cortical layer 2-3 excitatory neuron B,5
+20261119T155030149169,full_ft,10,42,pyramidal neuron?,cortical layer 4 excitatory neuron,13
+20261119T155030149169,full_ft,10,42,pyramidal neuron?,cortical layer 5-6 excitatory neuron,23
+20261119T155030149169,full_ft,10,42,pyramidal neuron?,mixed excitatory neuron,67
+20261119T155030149169,full_ft,10,42,pyramidal neuron?,oligodendrocyte C,4
+20261119T155030149169,full_ft,10,42,pyramidal neuron?,pyramidal neuron?,390
+20261119T155934681217,full_ft,10,42,PVALB-expressing interneuron,PVALB-expressing interneuron,754
+20261119T155934681217,full_ft,10,42,PVALB-expressing interneuron,SST-expressing interneuron,104
+20261119T155934681217,full_ft,10,42,PVALB-expressing interneuron,SV2C-expressing interneuron,11
+20261119T155934681217,full_ft,10,42,PVALB-expressing interneuron,VIP-expressing interneuron,1
+20261119T155934681217,full_ft,10,42,PVALB-expressing interneuron,endothelial cell,1
+20261119T155934681217,full_ft,10,42,PVALB-expressing interneuron,microglial cell,1
+20261119T155934681217,full_ft,10,42,PVALB-expressing interneuron,mixed glial cell?,4
+20261119T155934681217,full_ft,10,42,PVALB-expressing interneuron,oligodendrocyte precursor cell,1
+20261119T155934681217,full_ft,10,42,PVALB-expressing interneuron,pyramidal neuron?,1
+20261119T155934681217,full_ft,10,42,SST-expressing interneuron,PVALB-expressing interneuron,8
+20261119T155934681217,full_ft,10,42,SST-expressing interneuron,SST-expressing interneuron,247
+20261119T155934681217,full_ft,10,42,SST-expressing interneuron,SV2C-expressing interneuron,2
+20261119T155934681217,full_ft,10,42,SST-expressing interneuron,astrocyte,1
+20261119T155934681217,full_ft,10,42,SV2C-expressing interneuron,PVALB-expressing interneuron,2
+20261119T155934681217,full_ft,10,42,SV2C-expressing interneuron,SST-expressing interneuron,4
+20261119T155934681217,full_ft,10,42,SV2C-expressing interneuron,SV2C-expressing interneuron,327
+20261119T155934681217,full_ft,10,42,SV2C-expressing interneuron,VIP-expressing interneuron,6
+20261119T155934681217,full_ft,10,42,SV2C-expressing interneuron,mixed glial cell?,3
+20261119T155934681217,full_ft,10,42,SV2C-expressing interneuron,oligodendrocyte precursor cell,2
+20261119T155934681217,full_ft,10,42,VIP-expressing interneuron,PVALB-expressing interneuron,1
+20261119T155934681217,full_ft,10,42,VIP-expressing interneuron,SST-expressing interneuron,13
+20261119T155934681217,full_ft,10,42,VIP-expressing interneuron,SV2C-expressing interneuron,31
+20261119T155934681217,full_ft,10,42,VIP-expressing interneuron,VIP-expressing interneuron,1092
+20261119T155934681217,full_ft,10,42,VIP-expressing interneuron,astrocyte,4
+20261119T155934681217,full_ft,10,42,VIP-expressing interneuron,cortical layer 4 excitatory neuron,1
+20261119T155934681217,full_ft,10,42,VIP-expressing interneuron,endothelial cell,1
+20261119T155934681217,full_ft,10,42,VIP-expressing interneuron,mixed glial cell?,10
+20261119T155934681217,full_ft,10,42,VIP-expressing interneuron,oligodendrocyte C,1
+20261119T155934681217,full_ft,10,42,VIP-expressing interneuron,oligodendrocyte precursor cell,4
+20261119T155934681217,full_ft,10,42,astrocyte,astrocyte,1321
+20261119T155934681217,full_ft,10,42,astrocyte,cortical layer 5-6 excitatory neuron,1
+20261119T155934681217,full_ft,10,42,astrocyte,endothelial cell,2
+20261119T155934681217,full_ft,10,42,astrocyte,mixed excitatory neuron,1
+20261119T155934681217,full_ft,10,42,astrocyte,mixed glial cell?,3
+20261119T155934681217,full_ft,10,42,astrocyte,oligodendrocyte C,2
+20261119T155934681217,full_ft,10,42,cortical layer 2-3 excitatory neuron A,PVALB-expressing interneuron,2
+20261119T155934681217,full_ft,10,42,cortical layer 2-3 excitatory neuron A,cortical layer 2-3 excitatory neuron A,121
+20261119T155934681217,full_ft,10,42,cortical layer 2-3 excitatory neuron A,cortical layer 2-3 excitatory neuron B,107
+20261119T155934681217,full_ft,10,42,cortical layer 2-3 excitatory neuron A,cortical layer 4 excitatory neuron,11
+20261119T155934681217,full_ft,10,42,cortical layer 2-3 excitatory neuron A,cortical layer 5-6 excitatory neuron,30
+20261119T155934681217,full_ft,10,42,cortical layer 2-3 excitatory neuron A,mixed excitatory neuron,39
+20261119T155934681217,full_ft,10,42,cortical layer 2-3 excitatory neuron A,mixed glial cell?,1
+20261119T155934681217,full_ft,10,42,cortical layer 2-3 excitatory neuron A,oligodendrocyte C,2
+20261119T155934681217,full_ft,10,42,cortical layer 2-3 excitatory neuron A,oligodendrocyte precursor cell,1
+20261119T155934681217,full_ft,10,42,cortical layer 2-3 excitatory neuron B,PVALB-expressing interneuron,1
+20261119T155934681217,full_ft,10,42,cortical layer 2-3 excitatory neuron B,SST-expressing interneuron,2
+20261119T155934681217,full_ft,10,42,cortical layer 2-3 excitatory neuron B,VIP-expressing interneuron,4
+20261119T155934681217,full_ft,10,42,cortical layer 2-3 excitatory neuron B,astrocyte,3
+20261119T155934681217,full_ft,10,42,cortical layer 2-3 excitatory neuron B,cortical layer 2-3 excitatory neuron A,238
+20261119T155934681217,full_ft,10,42,cortical layer 2-3 excitatory neuron B,cortical layer 2-3 excitatory neuron B,1364
+20261119T155934681217,full_ft,10,42,cortical layer 2-3 excitatory neuron B,cortical layer 4 excitatory neuron,86
+20261119T155934681217,full_ft,10,42,cortical layer 2-3 excitatory neuron B,cortical layer 5-6 excitatory neuron,61
+20261119T155934681217,full_ft,10,42,cortical layer 2-3 excitatory neuron B,endothelial cell,1
+20261119T155934681217,full_ft,10,42,cortical layer 2-3 excitatory neuron B,microglial cell,4
+20261119T155934681217,full_ft,10,42,cortical layer 2-3 excitatory neuron B,mixed excitatory neuron,312
+20261119T155934681217,full_ft,10,42,cortical layer 2-3 excitatory neuron B,mixed glial cell?,13
+20261119T155934681217,full_ft,10,42,cortical layer 2-3 excitatory neuron B,oligodendrocyte C,34
+20261119T155934681217,full_ft,10,42,cortical layer 2-3 excitatory neuron B,oligodendrocyte precursor cell,3
+20261119T155934681217,full_ft,10,42,cortical layer 2-3 excitatory neuron B,pyramidal neuron?,52
+20261119T155934681217,full_ft,10,42,cortical layer 4 excitatory neuron,PVALB-expressing interneuron,3
+20261119T155934681217,full_ft,10,42,cortical layer 4 excitatory neuron,VIP-expressing interneuron,1
+20261119T155934681217,full_ft,10,42,cortical layer 4 excitatory neuron,astrocyte,3
+20261119T155934681217,full_ft,10,42,cortical layer 4 excitatory neuron,cortical layer 2-3 excitatory neuron A,18
+20261119T155934681217,full_ft,10,42,cortical layer 4 excitatory neuron,cortical layer 2-3 excitatory neuron B,16
+20261119T155934681217,full_ft,10,42,cortical layer 4 excitatory neuron,cortical layer 4 excitatory neuron,1143
+20261119T155934681217,full_ft,10,42,cortical layer 4 excitatory neuron,cortical layer 5-6 excitatory neuron,178
+20261119T155934681217,full_ft,10,42,cortical layer 4 excitatory neuron,endothelial cell,1
+20261119T155934681217,full_ft,10,42,cortical layer 4 excitatory neuron,microglial cell,1
+20261119T155934681217,full_ft,10,42,cortical layer 4 excitatory neuron,mixed excitatory neuron,48
+20261119T155934681217,full_ft,10,42,cortical layer 4 excitatory neuron,mixed glial cell?,11
+20261119T155934681217,full_ft,10,42,cortical layer 4 excitatory neuron,oligodendrocyte C,25
+20261119T155934681217,full_ft,10,42,cortical layer 4 excitatory neuron,oligodendrocyte precursor cell,1
+20261119T155934681217,full_ft,10,42,cortical layer 4 excitatory neuron,pyramidal neuron?,55
+20261119T155934681217,full_ft,10,42,cortical layer 5-6 excitatory neuron,PVALB-expressing interneuron,2
+20261119T155934681217,full_ft,10,42,cortical layer 5-6 excitatory neuron,SST-expressing interneuron,4
+20261119T155934681217,full_ft,10,42,cortical layer 5-6 excitatory neuron,VIP-expressing interneuron,15
+20261119T155934681217,full_ft,10,42,cortical layer 5-6 excitatory neuron,astrocyte,10
+20261119T155934681217,full_ft,10,42,cortical layer 5-6 excitatory neuron,cortical layer 2-3 excitatory neuron A,76
+20261119T155934681217,full_ft,10,42,cortical layer 5-6 excitatory neuron,cortical layer 2-3 excitatory neuron B,72
+20261119T155934681217,full_ft,10,42,cortical layer 5-6 excitatory neuron,cortical layer 4 excitatory neuron,177
+20261119T155934681217,full_ft,10,42,cortical layer 5-6 excitatory neuron,cortical layer 5-6 excitatory neuron,1219
+20261119T155934681217,full_ft,10,42,cortical layer 5-6 excitatory neuron,mixed excitatory neuron,109
+20261119T155934681217,full_ft,10,42,cortical layer 5-6 excitatory neuron,mixed glial cell?,15
+20261119T155934681217,full_ft,10,42,cortical layer 5-6 excitatory neuron,oligodendrocyte C,18
+20261119T155934681217,full_ft,10,42,cortical layer 5-6 excitatory neuron,oligodendrocyte precursor cell,6
+20261119T155934681217,full_ft,10,42,cortical layer 5-6 excitatory neuron,pyramidal neuron?,9
+20261119T155934681217,full_ft,10,42,endothelial cell,endothelial cell,169
+20261119T155934681217,full_ft,10,42,endothelial cell,mixed glial cell?,1
+20261119T155934681217,full_ft,10,42,microglial cell,cortical layer 2-3 excitatory neuron B,1
+20261119T155934681217,full_ft,10,42,microglial cell,endothelial cell,2
+20261119T155934681217,full_ft,10,42,microglial cell,microglial cell,107
+20261119T155934681217,full_ft,10,42,microglial cell,mixed excitatory neuron,1
+20261119T155934681217,full_ft,10,42,microglial cell,mixed glial cell?,1
+20261119T155934681217,full_ft,10,42,microglial cell,phagocyte,5
+20261119T155934681217,full_ft,10,42,microglial cell,pyramidal neuron?,1
+20261119T155934681217,full_ft,10,42,mixed excitatory neuron,PVALB-expressing interneuron,1
+20261119T155934681217,full_ft,10,42,mixed excitatory neuron,VIP-expressing interneuron,2
+20261119T155934681217,full_ft,10,42,mixed excitatory neuron,cortical layer 2-3 excitatory neuron A,15
+20261119T155934681217,full_ft,10,42,mixed excitatory neuron,cortical layer 2-3 excitatory neuron B,5
+20261119T155934681217,full_ft,10,42,mixed excitatory neuron,cortical layer 4 excitatory neuron,29
+20261119T155934681217,full_ft,10,42,mixed excitatory neuron,cortical layer 5-6 excitatory neuron,46
+20261119T155934681217,full_ft,10,42,mixed excitatory neuron,mixed excitatory neuron,63
+20261119T155934681217,full_ft,10,42,mixed excitatory neuron,mixed glial cell?,7
+20261119T155934681217,full_ft,10,42,mixed excitatory neuron,oligodendrocyte C,5
+20261119T155934681217,full_ft,10,42,mixed excitatory neuron,pyramidal neuron?,12
+20261119T155934681217,full_ft,10,42,mixed glial cell?,SV2C-expressing interneuron,1
+20261119T155934681217,full_ft,10,42,mixed glial cell?,astrocyte,57
+20261119T155934681217,full_ft,10,42,mixed glial cell?,mixed glial cell?,487
+20261119T155934681217,full_ft,10,42,mixed glial cell?,oligodendrocyte A,21
+20261119T155934681217,full_ft,10,42,mixed glial cell?,oligodendrocyte C,3
+20261119T155934681217,full_ft,10,42,mixed glial cell?,oligodendrocyte precursor cell,2
+20261119T155934681217,full_ft,10,42,mixed glial cell?,phagocyte,2
+20261119T155934681217,full_ft,10,42,oligodendrocyte A,mixed glial cell?,17
+20261119T155934681217,full_ft,10,42,oligodendrocyte A,oligodendrocyte A,1198
+20261119T155934681217,full_ft,10,42,oligodendrocyte A,phagocyte,1
+20261119T155934681217,full_ft,10,42,oligodendrocyte C,PVALB-expressing interneuron,3
+20261119T155934681217,full_ft,10,42,oligodendrocyte C,cortical layer 5-6 excitatory neuron,2
+20261119T155934681217,full_ft,10,42,oligodendrocyte C,mixed glial cell?,7
+20261119T155934681217,full_ft,10,42,oligodendrocyte C,oligodendrocyte A,2
+20261119T155934681217,full_ft,10,42,oligodendrocyte C,oligodendrocyte C,17
+20261119T155934681217,full_ft,10,42,oligodendrocyte C,pyramidal neuron?,3
+20261119T155934681217,full_ft,10,42,oligodendrocyte precursor cell,astrocyte,15
+20261119T155934681217,full_ft,10,42,oligodendrocyte precursor cell,cortical layer 2-3 excitatory neuron B,3
+20261119T155934681217,full_ft,10,42,oligodendrocyte precursor cell,cortical layer 5-6 excitatory neuron,2
+20261119T155934681217,full_ft,10,42,oligodendrocyte precursor cell,endothelial cell,1
+20261119T155934681217,full_ft,10,42,oligodendrocyte precursor cell,microglial cell,3
+20261119T155934681217,full_ft,10,42,oligodendrocyte precursor cell,mixed glial cell?,47
+20261119T155934681217,full_ft,10,42,oligodendrocyte precursor cell,oligodendrocyte C,2
+20261119T155934681217,full_ft,10,42,oligodendrocyte precursor cell,oligodendrocyte precursor cell,792
+20261119T155934681217,full_ft,10,42,oligodendrocyte precursor cell,pyramidal neuron?,1
+20261119T155934681217,full_ft,10,42,phagocyte,microglial cell,2
+20261119T155934681217,full_ft,10,42,phagocyte,mixed glial cell?,17
+20261119T155934681217,full_ft,10,42,phagocyte,oligodendrocyte A,19
+20261119T155934681217,full_ft,10,42,phagocyte,phagocyte,44
+20261119T155934681217,full_ft,10,42,pyramidal neuron?,PVALB-expressing interneuron,13
+20261119T155934681217,full_ft,10,42,pyramidal neuron?,SST-expressing interneuron,3
+20261119T155934681217,full_ft,10,42,pyramidal neuron?,SV2C-expressing interneuron,4
+20261119T155934681217,full_ft,10,42,pyramidal neuron?,VIP-expressing interneuron,6
+20261119T155934681217,full_ft,10,42,pyramidal neuron?,cortical layer 2-3 excitatory neuron B,5
+20261119T155934681217,full_ft,10,42,pyramidal neuron?,cortical layer 4 excitatory neuron,13
+20261119T155934681217,full_ft,10,42,pyramidal neuron?,cortical layer 5-6 excitatory neuron,23
+20261119T155934681217,full_ft,10,42,pyramidal neuron?,mixed excitatory neuron,67
+20261119T155934681217,full_ft,10,42,pyramidal neuron?,oligodendrocyte C,4
+20261119T155934681217,full_ft,10,42,pyramidal neuron?,pyramidal neuron?,390

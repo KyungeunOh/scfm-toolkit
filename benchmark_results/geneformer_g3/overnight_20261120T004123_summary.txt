@@ -1,0 +1,220 @@
+
+======== 단계 1: repeat3 (rc=0, 1635초) ========
+상태: ['success', 'success', 'success']
+macro_f1: ['0.7465', '0.7465', '0.7465'] accuracy: ['0.806', '0.806', '0.806']
+pred_sha: ['d9c8ffd29c', 'd9c8ffd29c', 'd9c8ffd29c'] -> 서로 다른 값 1개 (1개면 3회가 셀 단위까지 일치)
+git_commit: ['0f5341a'] gpu_uuid: ['GPU-cd8efe34-ffe3-c975-f634-397731d15321']
+
+======== 단계 2: lr_n10_ext (rc=0, 5445초) ========
+파일: /home/oooo8962/scfm-toolkit/benchmark_results/geneformer_g3/g3_lr_n10_ext.csv
+행 10개, 상태: success=10
+  git_commit: ['0f5341a']
+  gpu_name: ['NVIDIA RTX A6000']
+  precision: ['fp32']
+  batch: ['8']
+  python: ['3.10.11']
+  torch: ['2.0.1']
+  gpu_uuid: ['GPU-cd8efe34-ffe3-c975-f634-397731d15321']
+  host: ['gnode02']
+  geneformer_commit: ['04c2b2e84da7c0f385c3f9ad8f3ec24bab6650e5']
+  n_per_type: ['10']
+  epochs: ['10']
+  미예측 세포가 있는 run: 없음
+
+== run 별 (lr, seed 순) ==
+lr	seed	macro_f1	acc	n_train	ref_sha	pred_sha	peak_ft_mb	peak_ft+pred_mb	stage_s
+3e-05	42	0.7227	0.7924	160	2e1070c2af	ea4765c3e5	12176.09	12176.1	prep:15.0,finetune:76.1,predict:451.2
+3e-05	43	0.721	0.8086	160	ff6843e769	e7ef257b63	12010.21	12010.2	prep:14.6,finetune:72.6,predict:451.8
+3e-05	44	0.7155	0.7757	160	f3bb243263	95902c5084	17743.12	17743.1	prep:14.6,finetune:77.2,predict:448.6
+3e-05	45	0.7302	0.8061	160	2578f2e585	5e16c25533	14122.86	14122.9	prep:14.7,finetune:77.7,predict:449.1
+3e-05	46	0.7107	0.7408	160	bc19538be9	ebbe012689	11758.42	11758.4	prep:14.6,finetune:79.4,predict:451.2
+0.0003	42	0.7004	0.7702	160	2e1070c2af	148d95466c	12176.09	12176.1	prep:14.7,finetune:76.8,predict:449.3
+0.0003	43	0.0068	0.0652	160	ff6843e769	a1ff7936f0	12010.21	12010.2	prep:14.6,finetune:72.9,predict:447.1
+0.0003	44	0.6584	0.7036	160	f3bb243263	ffbf47701b	17743.12	17743.1	prep:14.5,finetune:76.9,predict:449.4
+0.0003	45	0.385	0.4559	160	2578f2e585	64d996d82f	14122.86	14122.9	prep:14.7,finetune:78.4,predict:447.7
+0.0003	46	0.5679	0.5702	160	bc19538be9	0f23ce3127	11758.42	11758.4	prep:14.7,finetune:78.4,predict:451.7
+
+== lr 별 요약 (seed 간 평균 ± 표준편차[표본], 최소–최대) ==
+lr=3e-05  n=5  macro_f1 0.7200 ± 0.0074 (0.7107–0.7302)   acc 0.7847 ± 0.0278
+lr=0.0003  n=5  macro_f1 0.4637 ± 0.2827 (0.0068–0.7004)   acc 0.5130 ± 0.2782
+
+== 같은 seed 안에서 lr 쌍 비교 (a - b; 승 = a 가 더 높은 seed 수) ==
+lr 3e-05 - 0.0003: n=5  차이 평균 +0.2563 ± 0.2850  승 5/5  seed별: +0.022 +0.714 +0.057 +0.345 +0.143
+
+== 같은 seed 이면 lr 이 달라도 reference 선택이 같아야 한다 ==
+seed 42: ref_sha ['2e1070c2af']  -> 일치
+seed 43: ref_sha ['ff6843e769']  -> 일치
+seed 44: ref_sha ['f3bb243263']  -> 일치
+seed 45: ref_sha ['2578f2e585']  -> 일치
+seed 46: ref_sha ['bc19538be9']  -> 일치
+
+== 메모리: finetune 구간 peak 는 seed 에만 의존해야 한다(lr 무관) ==
+seed 42: peak_allocated_mb ['12176.09']
+seed 43: peak_allocated_mb ['12010.21']
+seed 44: peak_allocated_mb ['17743.12']
+seed 45: peak_allocated_mb ['14122.86']
+seed 46: peak_allocated_mb ['11758.42']
+finetune+predict 전체 peak_allocated 최대 17743.1 MB
+finetune 구간 peak_reserved 최대 25848.0 MB
+
+== type 별 F1 (seed 평균) ==  n_train 이 10 미만이면 희귀 유형
+celltype	n_train	lr=3e-05	lr=0.0003
+PVALB-expressing interneuron	10	0.901	0.601
+SST-expressing interneuron	10	0.770	0.414
+SV2C-expressing interneuron	10	0.887	0.436
+VIP-expressing interneuron	10	0.952	0.476
+astrocyte	10	0.967	0.765
+cortical layer 2-3 excitatory neuron A	10	0.315	0.128
+cortical layer 2-3 excitatory neuron B	10	0.727	0.370
+cortical layer 4 excitatory neuron	10	0.684	0.399
+cortical layer 5-6 excitatory neuron	10	0.705	0.307
+endothelial cell	10	0.963	0.774
+microglial cell	4	0.920	0.646
+mixed excitatory neuron	10	0.166	0.078
+mixed glial cell?	10	0.810	0.620
+oligodendrocyte A	10	0.965	0.757
+oligodendrocyte C	3	0.239	0.088
+oligodendrocyte precursor cell	10	0.956	0.756
+phagocyte	3	0.529	0.463
+pyramidal neuron?	10	0.505	0.267
+
+======== 단계 3: lr_n50 (rc=0, 10377초) ========
+파일: /home/oooo8962/scfm-toolkit/benchmark_results/geneformer_g3/g3_lr_n50.csv
+행 15개, 상태: success=15
+  git_commit: ['0f5341a']
+  gpu_name: ['NVIDIA RTX A6000']
+  precision: ['fp32']
+  batch: ['8']
+  python: ['3.10.11']
+  torch: ['2.0.1']
+  gpu_uuid: ['GPU-cd8efe34-ffe3-c975-f634-397731d15321']
+  host: ['gnode02']
+  geneformer_commit: ['04c2b2e84da7c0f385c3f9ad8f3ec24bab6650e5']
+  n_per_type: ['50']
+  epochs: ['10']
+  미예측 세포가 있는 run: 없음
+
+== run 별 (lr, seed 순) ==
+lr	seed	macro_f1	acc	n_train	ref_sha	pred_sha	peak_ft_mb	peak_ft+pred_mb	stage_s
+1e-05	42	0.7309	0.8571	748	244192685b	66c801cb85	18945.05	18945.0	prep:15.0,finetune:220.8,predict:453.2
+1e-05	43	0.7112	0.8342	748	f9c6d3a192	814cbdde86	16391.08	16391.1	prep:14.9,finetune:225.0,predict:451.1
+1e-05	44	0.7379	0.8587	748	22895ee4ca	d752654ac4	21898.86	21898.9	prep:15.0,finetune:223.5,predict:451.7
+1e-05	45	0.726	0.8459	748	611cf8dd24	664f5a57e3	14128.51	14128.5	prep:14.7,finetune:218.9,predict:451.3
+1e-05	46	0.7141	0.8401	748	e7385ff159	ff6c7515e7	18060.29	18060.3	prep:14.7,finetune:220.6,predict:452.2
+5e-05	42	0.7925	0.8366	748	244192685b	aac788d089	18945.05	18945.0	prep:14.9,finetune:218.6,predict:451.7
+5e-05	43	0.7876	0.8396	748	f9c6d3a192	dbdf455850	16391.08	16391.1	prep:15.0,finetune:225.1,predict:452.0
+5e-05	44	0.7955	0.8468	748	22895ee4ca	96e8c596cd	21898.86	21898.9	prep:14.8,finetune:223.6,predict:451.9
+5e-05	45	0.7668	0.8371	748	611cf8dd24	ccd2060ed2	14128.51	14128.5	prep:14.7,finetune:219.1,predict:451.3
+5e-05	46	0.7885	0.8418	748	e7385ff159	dfd77f29dd	18060.29	18060.3	prep:14.8,finetune:220.4,predict:452.1
+0.0001	42	0.7862	0.8395	748	244192685b	14c4095af5	18945.05	18945.0	prep:15.1,finetune:219.5,predict:450.6
+0.0001	43	0.7785	0.8364	748	f9c6d3a192	09e5c5b71b	16391.08	16391.1	prep:14.8,finetune:224.6,predict:452.0
+0.0001	44	0.7843	0.8289	748	22895ee4ca	a43f3d1bfb	21898.86	21898.9	prep:14.8,finetune:225.1,predict:451.0
+0.0001	45	0.7629	0.8315	748	611cf8dd24	df88e578f9	14128.51	14128.5	prep:14.7,finetune:218.4,predict:451.8
+0.0001	46	0.7806	0.8338	748	e7385ff159	10a7dc07b3	18060.29	18060.3	prep:14.9,finetune:220.1,predict:452.3
+
+== lr 별 요약 (seed 간 평균 ± 표준편차[표본], 최소–최대) ==
+lr=1e-05  n=5  macro_f1 0.7240 ± 0.0113 (0.7112–0.7379)   acc 0.8472 ± 0.0106
+lr=5e-05  n=5  macro_f1 0.7862 ± 0.0113 (0.7668–0.7955)   acc 0.8404 ± 0.0041
+lr=0.0001  n=5  macro_f1 0.7785 ± 0.0092 (0.7629–0.7862)   acc 0.8340 ± 0.0041
+
+== 같은 seed 안에서 lr 쌍 비교 (a - b; 승 = a 가 더 높은 seed 수) ==
+lr 1e-05 - 5e-05: n=5  차이 평균 -0.0622 ± 0.0144  승 0/5  seed별: -0.062 -0.076 -0.058 -0.041 -0.074
+lr 1e-05 - 0.0001: n=5  차이 평균 -0.0545 ± 0.0131  승 0/5  seed별: -0.055 -0.067 -0.046 -0.037 -0.067
+lr 5e-05 - 0.0001: n=5  차이 평균 +0.0077 ± 0.0028  승 5/5  seed별: +0.006 +0.009 +0.011 +0.004 +0.008
+
+== 같은 seed 이면 lr 이 달라도 reference 선택이 같아야 한다 ==
+seed 42: ref_sha ['244192685b']  -> 일치
+seed 43: ref_sha ['f9c6d3a192']  -> 일치
+seed 44: ref_sha ['22895ee4ca']  -> 일치
+seed 45: ref_sha ['611cf8dd24']  -> 일치
+seed 46: ref_sha ['e7385ff159']  -> 일치
+
+== 메모리: finetune 구간 peak 는 seed 에만 의존해야 한다(lr 무관) ==
+seed 42: peak_allocated_mb ['18945.05']
+seed 43: peak_allocated_mb ['16391.08']
+seed 44: peak_allocated_mb ['21898.86']
+seed 45: peak_allocated_mb ['14128.51']
+seed 46: peak_allocated_mb ['18060.29']
+finetune+predict 전체 peak_allocated 최대 21898.9 MB
+finetune 구간 peak_reserved 최대 44700.0 MB
+
+== type 별 F1 (seed 평균) ==  n_train 이 10 미만이면 희귀 유형
+celltype	n_train	lr=1e-05	lr=5e-05	lr=0.0001
+PVALB-expressing interneuron	50	0.920	0.921	0.914
+SST-expressing interneuron	50	0.821	0.809	0.789
+SV2C-expressing interneuron	50	0.905	0.908	0.895
+VIP-expressing interneuron	50	0.963	0.958	0.954
+astrocyte	50	0.979	0.975	0.968
+cortical layer 2-3 excitatory neuron A	50	0.435	0.444	0.432
+cortical layer 2-3 excitatory neuron B	50	0.813	0.801	0.800
+cortical layer 4 excitatory neuron	50	0.838	0.817	0.808
+cortical layer 5-6 excitatory neuron	50	0.800	0.781	0.763
+endothelial cell	38	0.964	0.972	0.970
+microglial cell	4	0.856	0.923	0.897
+mixed excitatory neuron	50	0.223	0.215	0.221
+mixed glial cell?	50	0.808	0.840	0.823
+oligodendrocyte A	50	0.975	0.976	0.972
+oligodendrocyte C	3	0.000	0.325	0.309
+oligodendrocyte precursor cell	50	0.965	0.967	0.970
+phagocyte	3	0.004	0.693	0.700
+pyramidal neuron?	50	0.763	0.827	0.829
+
+======== 단계 4: lr_all (rc=0, 10589초) ========
+파일: /home/oooo8962/scfm-toolkit/benchmark_results/geneformer_g3/g3_lr_all.csv
+행 3개, 상태: success=3
+  git_commit: ['0f5341a']
+  gpu_name: ['NVIDIA RTX A6000']
+  precision: ['fp32']
+  batch: ['8']
+  python: ['3.10.11']
+  torch: ['2.0.1']
+  gpu_uuid: ['GPU-cd8efe34-ffe3-c975-f634-397731d15321']
+  host: ['gnode02']
+  geneformer_commit: ['04c2b2e84da7c0f385c3f9ad8f3ec24bab6650e5']
+  n_per_type: ['None']
+  epochs: ['10']
+  미예측 세포가 있는 run: 없음
+
+== run 별 (lr, seed 순) ==
+lr	seed	macro_f1	acc	n_train	ref_sha	pred_sha	peak_ft_mb	peak_ft+pred_mb	stage_s
+5e-05	42	0.8284	0.883	7844	ec6e09b05f	0a2ddb701a	23976.33	23976.3	prep:17.7,finetune:2684.9,predict:606.3
+5e-05	43	0.8203	0.8929	7844	ec6e09b05f	55a64a09cb	23968.58	23968.6	prep:17.7,finetune:3019.2,predict:609.3
+5e-05	44	0.8254	0.8846	7844	ec6e09b05f	5a49342d99	23988.59	23988.6	prep:17.6,finetune:2995.4,predict:608.5
+
+== lr 별 요약 (seed 간 평균 ± 표준편차[표본], 최소–최대) ==
+lr=5e-05  n=3  macro_f1 0.8247 ± 0.0041 (0.8203–0.8284)   acc 0.8868 ± 0.0053
+
+== 같은 seed 안에서 lr 쌍 비교 (a - b; 승 = a 가 더 높은 seed 수) ==
+
+== 같은 seed 이면 lr 이 달라도 reference 선택이 같아야 한다 ==
+seed 42: ref_sha ['ec6e09b05f']  -> 일치
+seed 43: ref_sha ['ec6e09b05f']  -> 일치
+seed 44: ref_sha ['ec6e09b05f']  -> 일치
+
+== 메모리: finetune 구간 peak 는 seed 에만 의존해야 한다(lr 무관) ==
+seed 42: peak_allocated_mb ['23976.33']
+seed 43: peak_allocated_mb ['23968.58']
+seed 44: peak_allocated_mb ['23988.59']
+finetune+predict 전체 peak_allocated 최대 23988.6 MB
+finetune 구간 peak_reserved 최대 48010.0 MB
+
+== type 별 F1 (seed 평균) ==  n_train 이 10 미만이면 희귀 유형
+celltype	n_train	lr=5e-05
+PVALB-expressing interneuron	569	0.938
+SST-expressing interneuron	172	0.833
+SV2C-expressing interneuron	234	0.931
+VIP-expressing interneuron	662	0.971
+astrocyte	154	0.978
+cortical layer 2-3 excitatory neuron A	2010	0.500
+cortical layer 2-3 excitatory neuron B	1019	0.854
+cortical layer 4 excitatory neuron	1284	0.877
+cortical layer 5-6 excitatory neuron	997	0.851
+endothelial cell	38	0.976
+microglial cell	4	0.922
+mixed excitatory neuron	114	0.345
+mixed glial cell?	60	0.864
+oligodendrocyte A	53	0.971
+oligodendrocyte C	3	0.402
+oligodendrocyte precursor cell	55	0.975
+phagocyte	3	0.742
+pyramidal neuron?	413	0.913
