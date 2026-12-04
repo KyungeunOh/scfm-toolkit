@@ -162,6 +162,10 @@ def run_one(adapter, ctx: dict, override: dict, device, csv_path: Path, memory_b
             y_pred = adata_result.obs["predictions"].astype(str)
             macro_f1 = round(f1_score(y_true, y_pred, average="macro", zero_division=0), 4)
             accuracy = round(float((y_true == y_pred).mean()), 4)
+            try:
+                _write_pertype_scgpt(csv_path, cfg, row_kwargs, ctx, y_true, y_pred)
+            except Exception as e:
+                notes = "per-type 저장 실패: %s" % e
     except Exception as e:
         notes = f"predict/f1 계산 실패(fine-tuning 자체는 성공): {e}"
 
@@ -173,6 +177,25 @@ def run_one(adapter, ctx: dict, override: dict, device, csv_path: Path, memory_b
         macro_f1=macro_f1, accuracy=accuracy, notes=notes,
         **row_kwargs,
     )
+
+
+def _write_pertype_scgpt(csv_path, cfg, row_kwargs, ctx, y_true, y_pred):
+    """type별 P/R/F1과 confusion matrix를 <out>_pertype.csv / <out>_confusion.csv 에 append
+    (scFoundation, Geneformer sweep과 같은 형식). n_train 은 reference 전체의 type별 세포 수다
+    (scGPT 는 이 중 10%를 validation 으로 쓴다)."""
+    from benchmark import pertype_metrics as ptm
+    id2type = ctx["id2type"]
+    obs = ctx["adata"].obs
+    ref = obs[obs["str_batch"].astype(str) == "0"]
+    vc = ref["celltype_id"].value_counts()
+    train_counts = {str(id2type[int(k)]): int(v) for k, v in vc.items()}
+    labels = [str(id2type[i]) for i in sorted(id2type)]
+    meta = dict(run_id=time.strftime("%Y%m%dT%H%M%S") + "_scgpt_s%s_lr%s" % (cfg.get("seed", 42), cfg.get("lr", "")),
+                scope=row_kwargs.get("finetune_method", "full"), n_per_type="",
+                seed=cfg.get("seed", 42), epochs=cfg.get("epochs", ""),
+                micro_batch_size=row_kwargs.get("micro_batch_size"), lr=cfg.get("lr"))
+    ptm.write_pertype(Path(csv_path), meta, list(y_true), list(y_pred), labels, train_counts)
+
 
 
 def _setup_logging():
