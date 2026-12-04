@@ -117,6 +117,16 @@ def run_one(adapter, ctx: dict, override: dict, device, csv_path: Path, memory_b
         row_kwargs["memory_budget_gb"] = memory_budget_gb
         row_kwargs["memory_budget_is_simulated"] = simulated
 
+    # 2026-12-04 난수 고정: run.py(set_seed)와 같은 정책. 벤치마크 경로에는 고정 코드가 없었다.
+    import random as _random
+    import numpy as _np
+    import torch as _torch
+    _seed = int(cfg.get("seed", 42))
+    _random.seed(_seed)
+    _np.random.seed(_seed)
+    _torch.manual_seed(_seed)
+    if _torch.cuda.is_available():
+        _torch.cuda.manual_seed_all(_seed)
     try:
         prepared = adapter.prepare_inputs(ctx["adata"], cfg, vocab=ctx["vocab"])
         model = adapter.load_model(
@@ -273,7 +283,7 @@ def main():
     _setup_logging()
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", required=True, help="base config.yaml 경로")
-    parser.add_argument("--grid", choices=["smoke", "coarse", "priority", "gene_length", "ckpt_oom"], default="smoke",
+    parser.add_argument("--grid", choices=["smoke", "coarse", "priority", "gene_length", "ckpt_oom", "repeat3", "lr_seed"], default="smoke",
                          help="smoke: 5개 조합(처음 실행 권장), "
                               "priority: 2026-09-16 smoke 결과 기반 축소 조합(~17개 - "
                               "batch=1 낮은 lr, batch 8~32 OOM 경계 refine, precision/"
@@ -299,6 +309,8 @@ def main():
 
     _GRID_FUNCS = {
     "ckpt_oom": grid_mod.scgpt_checkpointing_oom_grid,
+        "repeat3": grid_mod.scgpt_repeat3_grid,
+        "lr_seed": grid_mod.scgpt_lr_seed_grid,
         "smoke": grid_mod.default_smoke_grid,
         "priority": grid_mod.priority_grid,
         "gene_length": grid_mod.gene_length_grid,

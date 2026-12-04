@@ -353,6 +353,7 @@ _GRID_FUNCS = {
     "ckpt_scope": grid_mod.scfoundation_ckpt_scope_grid,
     "lr_all_lower": grid_mod.scfoundation_lr_all_lower_grid,
     "lr_all_edge": grid_mod.scfoundation_lr_all_edge_grid,
+    "lr_n50_edge": grid_mod.scfoundation_lr_n50_edge_grid,
 }
 # 2026-09-22 추가: scGPT의 run_scgpt_sweep.py와 같은 패턴(_GRID_FUNCS 딕셔너리)으로
 # --grid 선택지를 확장 - gene_length_grid로 gene-count 단독 효과를 본다.

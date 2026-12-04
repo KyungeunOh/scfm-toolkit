@@ -921,3 +921,37 @@ def scfoundation_lr_all_edge_grid(seeds=(42, 43, 44, 45, 46), epochs=10):
                     c["bn_recalibrate"] = True
                 out.append(c)
     return out
+
+
+# 2026-12-04: scGPT 반복 시험과 lr x seed 격자, scFoundation N=50 lr edge.
+def scgpt_repeat3_grid():
+    """같은 설정(fp16, batch 8, lr 1e-4, seed 42)을 3번 돌려 벤치마크 경로의 재현성을 본다."""
+    c = {"precision": "fp16", "micro_batch_size": 8, "grad_accum_steps": 1,
+         "activation_checkpointing": False, "lr": 1e-4, "seed": 42}
+    return [dict(c) for _ in range(3)]
+
+
+def scgpt_lr_seed_grid(lrs=(1e-5, 3e-5, 1e-4, 3e-4), seeds=(42, 43, 44, 45, 46)):
+    """scGPT lr x seed 격자(batch 8, fp16, checkpointing 없음). seed 우선 순서라 중간에 끊겨도 seed가 고르게 쌓인다."""
+    return [{"precision": "fp16", "micro_batch_size": 8, "grad_accum_steps": 1,
+             "activation_checkpointing": False, "lr": lr, "seed": s}
+            for s in seeds for lr in lrs]
+
+
+# N=50에서 규칙이 고른 lr이 격자 하한인 2칸의 한 단계 아래 lr (seed 5개, 10 run).
+_LR_N50_EDGE_SPECS = (
+    (0, (1e-4,)),
+    (12, (1e-5,)),
+)
+
+
+def scfoundation_lr_n50_edge_grid(seeds=(42, 43, 44, 45, 46), epochs=10):
+    base = scfoundation_lr_grid(ns=(50,), seeds=seeds, epochs=epochs)
+    out = []
+    for s in seeds:
+        for u, lrs in _LR_N50_EDGE_SPECS:
+            cs = [c for c in base if c["seed"] == s and c["scfoundation_unfrozen_layers"] == u]
+            assert cs, (s, u)
+            for lr in lrs:
+                out.append(dict(cs[0], lr=lr))
+    return out
