@@ -248,25 +248,16 @@ class ScFoundationAdapter(ModelAdapter):
                     f"Query: {(adata.obs['str_batch']=='1').sum()} 세포, cell type {num_types}종")
         return adata, adata_test_raw, id2type, num_types
 
-    def load_vocab_full(self, adata, model_dir: str):
-        """base.py 인터페이스상 이름은 model_dir이지만, scFoundation은 이 시점에
-        무거운 체크포인트를 로드하지 않는다(모델 자체는 load_model()에서 로드) -
-        여기서는 19264-유전자 목록만 가볍게 읽어 vocab으로 반환한다. adata 필터링은
-        하지 않고 그대로 통과시킨다 - scFoundation은 "vocab과의 교집합만 남기기"가
-        아니라 "vocab 전체 길이로 재배열하며 없는 유전자는 0으로 채우기" 방식이라
-        (main_gene_selection) 필터링 자체가 다른 연산이고, 실제 재배열은
-        preprocess()에서 한다."""
-        raise NotImplementedError(
-            "ScFoundationAdapter.load_vocab_full()은 run.py의 finetune_predict 경로에서 "
-            "직접 쓰이지 않는다 - 대신 preprocess()가 cfg['scfoundation_gene_list_path']를 "
-            "다시 읽어 main_gene_selection으로 재배열한다. (설계 노트: base.py 인터페이스가 "
-            "model_dir 하나만 받는 시그니처라 이 adapter가 필요로 하는 "
-            "scfoundation_gene_list_path/scfoundation_repo_dir을 여기서 받을 수 없어서, "
-            "이 메서드 대신 preprocess()/load_model()에서 cfg 전체를 직접 읽는 방식으로 "
-            "우회했다 - run.py를 고치지 않기 위한 선택. 정공법은 base.py의 load_vocab_full "
-            "시그니처를 cfg 전체를 받도록 넓히는 것인데, 이건 scgpt/geneformer 두 adapter에도 "
-            "영향을 주는 변경이라 이번 브랜치 범위 밖으로 남겨둠.)"
-        )
+    def load_vocab_full(self, adata, model_dir=None):
+        """run.py(finetune_predict) 4단계용 통과 구현 (2026-12 P1).
+
+        scFoundation은 이 시점에 vocab 교집합 필터링이나 모델 로드를 하지 않는다: 19264-유전자 재배열은
+        preprocess()가 cfg['scfoundation_gene_list_path']로 하고(main_gene_selection), 모델은 load_model()이
+        cfg['scfoundation_ckpt_path']로 읽는다. 그래서 adata를 그대로 통과시키고 vocab/model_configs는 None으로
+        돌려준다. benchmark/run_scfoundation_sweep.py도 vocab 없이 preprocess/prepare_inputs/load_model을 불러 왔으므로
+        이 경로와 sweep 경로의 호출 순서가 같다. model_dir은 쓰지 않는다(config에 없어도 됨).
+        """
+        return adata, None, None
 
     # ------------------------------------------------------------------
     def preprocess(self, adata, cfg: Dict[str, Any]):
@@ -600,6 +591,9 @@ class ScFoundationAdapter(ModelAdapter):
         query_mask = (adata.obs["str_batch"] == "1").to_numpy()
         X_query = torch.from_numpy(X_full[query_mask])
         adata_test = adata[query_mask].copy()
+        # 2026-12 P1: uns의 dense 재배열 행렬(세포 x 19264 유전자)이 복사돼 있으면 run.py의 predictions.h5ad에
+        # 수 GB가 같이 저장된다. 예측 결과에는 필요 없으므로 복사본에서만 뺀다(원본 adata는 그대로).
+        adata_test.uns.pop("scfoundation_X_reindexed", None)
 
         eval_batch_size = cfg.get("eval_batch_size", cfg["batch_size"])
         loader = DataLoader(X_query, batch_size=eval_batch_size, shuffle=False)

@@ -1,0 +1,54 @@
+# =========================================================================
+# scFoundation: run.py(mode: finetune_predict)용 설정 템플릿 (2026-12 P1)
+#
+# 실행:  python src/run.py --config <이 파일을 복사해 경로를 채운 파일>
+# 이 템플릿은 benchmark/run_scfoundation_sweep.py의 "N=전체" 실험 조합(lr 규칙 표의 근거)과
+# 같은 설정이다. 아래 "표와 같은 결과를 얻으려면" 주석을 지켜야 lr 기본값 표가 그대로 적용된다.
+# =========================================================================
+
+model: scfoundation
+mode: finetune_predict
+output_dir: /workspace/outputs/scfoundation_run      # 결과(예측, 지표, 희귀 클래스 보고서 등)가 저장될 폴더
+
+# --- scFoundation 전용 경로 (모두 미리 준비 필요, config_scfoundation.example.yaml 주석 참고) ---
+scfoundation_repo_dir: /workspace/scFoundation
+scfoundation_ckpt_path: /workspace/scFoundation/model/models/models.ckpt
+scfoundation_gene_list_path: /workspace/scFoundation/model/OS_scRNA_gene_index.19264.tsv
+
+# --- 데이터 (본인 데이터로 바꿀 것) ---
+reference_path: /workspace/data/c_data.h5ad           # 정답 라벨이 있는 reference
+query_path: /workspace/data/filtered_ms_adata.h5ad    # 예측할 query
+celltype_col: celltype                                # reference의 정답 라벨 열
+source_celltype_col: "Factor Value[inferred cell type - authors labels]"   # query의 원래 라벨 열(평가용, 없으면 지워도 됨)
+gene_col: gene_name
+data_is_raw: false
+
+# --- 표와 같은 결과를 얻으려면 ---
+# train_n_per_type: 100000 은 "reference 전체를 학습에 쓰고 검증 분할을 하지 않는다"는 뜻이다.
+# lr 기본값 표(Brain, N=전체)는 이 경로로 측정했다. 이 줄을 지우면 reference의 10%를 검증용으로
+# 떼고 검증 점수가 가장 좋은 epoch의 가중치를 쓰는 다른 경로가 되어 표의 근거가 달라진다.
+train_n_per_type: 100000
+# train_ratio는 위 줄을 지웠을 때만 쓰인다.
+train_ratio: 0.9
+
+# --- fine-tuning ---
+batch_size: 8
+eval_batch_size: 16
+epochs: 10
+grad_accum_steps: 1
+precision: fp16
+activation_checkpointing: false
+seed: 42
+seed_torch: true
+
+# lr 규칙 적용 결과(Brain, N=전체, 5 seed, 교수님 확인 대기): freeze 3e-4 / 2-block 3e-5 / 4-block 3e-5 / full 3e-5.
+# 규칙은 "전체 macro F1과 n>=10 macro F1이 엇갈리면 낮은 lr"이며 희귀 클래스(학습 세포 10개 미만)의 F1을
+# 낮출 수 있다. 실행 후 rare_class_report.csv로 희귀 클래스 결과를 꼭 확인할 것.
+lr: 0.00003
+
+# --- scFoundation 고유 ---
+scfoundation_unfrozen_layers: 2          # 마지막 2개 block만 학습 (0이면 head만, 12면 전체)
+scfoundation_frozen_embeddings: true
+scfoundation_encoder_eval: true          # encoder를 eval 모드로 둠(표와 같은 설정)
+bn_recalibrate: true                     # unfrozen_layers가 0보다 클 때 쓰는 설정(0이면 false로)
+n_hvg_genes: 3001                        # 표와 같은 설정(상위 HVG 3001개로 줄인 뒤 19264-vocab으로 재배열)

@@ -38,6 +38,7 @@ from pipeline.grn import (
 )
 from pipeline.integration import evaluate_integration, save_integration_metrics, save_integration_umap
 from pipeline.reference_mapping import knn_label_transfer
+from pipeline.rare_report import build_n_train, rare_summary_text, save_rare_class_report
 from pipeline.report import (
     flag_low_confidence,
     save_environment_report,
@@ -150,8 +151,16 @@ def _run_finetune_step(adapter, model, prepared, cfg, device, output_dir):
     output_dir.mkdir(parents=True, exist_ok=True)
     finetuned_path = output_dir / adapter.finetuned_model_name
     adapter.save_finetuned_model(model, finetuned_path)
+    # 2026-12: 문구가 고정이라 검증 분할 없이 학습한 경로(scFoundation train_n_per_type 등)에서도
+    # "best validation epoch"라고 나오던 것을 수정. prepared에 valid_loader 키가 있고 값이 있을 때만 그렇게 말한다.
+    if prepared.get("valid_loader") is not None:
+        _how = "best validation epoch 가중치 적용"
+    elif "valid_loader" in prepared:
+        _how = "검증 분할 없이 학습해 마지막 epoch 가중치 사용"
+    else:
+        _how = "가중치 선택 방식은 모델별 규칙을 따름"
     _step_done(
-        f"fine-tuning 완료 (best validation epoch 가중치 적용), 저장: {finetuned_path.name} "
+        f"fine-tuning 완료 ({_how}), 저장: {finetuned_path.name} "
         f"— 다음 실행에서 finetuned_model_path: {finetuned_path} 로 재사용 가능"
     )
     return model
@@ -170,7 +179,7 @@ def run_finetune_predict(cfg: dict, adapter, device) -> None:
     _step_done(f"reference {sum(adata.obs['str_batch']=='0')}개 + query {sum(adata.obs['str_batch']=='1')}개, cell type {num_types}종")
 
     _step_banner("finetune_predict", 4, "vocab 로드 및 유전자 필터링")
-    adata, vocab, model_configs = adapter.load_vocab_full(adata, cfg["model_dir"])
+    adata, vocab, model_configs = adapter.load_vocab_full(adata, cfg.get("model_dir"))
     _step_done(f"vocab 매칭 후 {adata.n_vars}개 유전자 남음")
 
     _step_banner("finetune_predict", 5, "전처리")
@@ -179,7 +188,8 @@ def run_finetune_predict(cfg: dict, adapter, device) -> None:
 
     _step_banner("finetune_predict", 6, "토크나이징 및 DataLoader 준비")
     prepared = adapter.prepare_inputs(adata, cfg, vocab=vocab)
-    _step_done(f"train batch {len(prepared['train_loader'])}개, valid batch {len(prepared['valid_loader'])}개")
+    _n_valid = len(prepared['valid_loader']) if prepared.get('valid_loader') is not None else 0
+    _step_done(f"train batch {len(prepared['train_loader'])}개, valid batch {_n_valid}개")
 
     _step_banner("finetune_predict", 7, "모델 로드")
     model = adapter.load_model(cfg, num_types, device, vocab=vocab, model_configs=model_configs)
@@ -196,6 +206,14 @@ def run_finetune_predict(cfg: dict, adapter, device) -> None:
     confidence_summary = flag_low_confidence(adata_result, cfg.get("low_confidence_threshold", 0.5))
     save_predictions(adata_result, output_dir, celltype_col)
     metrics = save_metrics(adata_result, output_dir, celltype_col, confidence_summary)
+    rare_summary = None
+    try:
+        rare_summary = save_rare_class_report(
+            adata_result, output_dir, celltype_col,
+            build_n_train(prepared, id2type, adata, celltype_col),
+            min_train=cfg.get("rare_min_train", 10))
+    except Exception as e:  # 보고서 추가 기능이라 실패해도 예측/metrics 저장은 유지
+        logging.getLogger(__name__).warning(f"희귀 클래스 보고 생성 실패 (예측과 metrics는 정상 저장됨): {e}")
     save_resolved_config(cfg, output_dir)
     save_environment_report(output_dir)
 
@@ -211,6 +229,7 @@ def run_finetune_predict(cfg: dict, adapter, device) -> None:
             f"\n[bold {lc_color}]신뢰도 낮은 예측(<{metrics['low_confidence_threshold']:.0%}) = {lc_ratio:.1%}[/bold {lc_color}]"
             f"  ({metrics['low_confidence_count']}/{metrics['low_confidence_total']}, predictions.csv의 low_confidence 컬럼 참고)"
         )
+    summary += rare_summary_text(rare_summary)
     console.print(Panel(f"[bold green]완료![/bold green]\n{summary}", border_style="green"))
 
 
