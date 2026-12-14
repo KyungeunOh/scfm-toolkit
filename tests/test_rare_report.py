@@ -58,3 +58,14 @@ def test_build_n_train_and_save(tmp_path):
     assert (tmp_path / "rare_class_report.csv").exists() and (tmp_path / "rare_class_report.json").exists()
     assert "C(n_train=3" in rare_summary_text(s)
     assert save_rare_class_report(_Ad(pd.DataFrame({"predictions": yp})), tmp_path, "ct", (n, basis)) is None
+
+
+def test_absent_predicted_classes():
+    yt = ["A"] * 6 + ["B"] * 4
+    yp = ["A"] * 5 + ["Z"] + ["B"] * 3 + ["Y"]
+    _, s = compute_class_report(yt, yp, {"A": 50, "B": 50}, 10)
+    assert s["n_absent_predicted_classes"] == 2
+    assert s["cells_predicted_in_absent_classes"] == 2
+    assert abs(s["frac_cells_predicted_in_absent_classes"] - 0.2) < 1e-12
+    assert abs(s["macro_f1_union"] - s["macro_f1_all"] * 2 / 4) < 1e-12
+    assert "정답(query)에 없는 클래스" in rare_summary_text(s)

@@ -9,6 +9,9 @@
 - 입력은 메인 CSV 경로다. 같은 이름의 _pertype.csv 를 자동으로 읽는다. 메인 CSV 의 CSV 스키마는 바꾸지 않는다.
 - 전체 macro F1 이 메인 CSV 의 macro_f1 과 어긋나면 diff_all_vs_csv 열에 나타난다
   (두 값의 정의/예측이 다르면 0 이 아니다 - 0 이 아니면 이 표를 그대로 믿지 말고 원인을 먼저 확인할 것).
+- macro_query = query 정답에 나온 클래스(support>0)만의 평균(run.py 의 정의), macro_union = 정답 또는 예측에 나온 클래스의 평균
+  (sweep CSV 의 macro_f1 정의). 둘은 query 에 없는 클래스를 예측했을 때 달라지고 n_absent_pred_classes 에 나타난다.
+  diff_union_vs_csv 가 0 이 아니면 diff_all_vs_csv 와 같이 먼저 원인을 확인할 것.
 - n>=T 분리는 사후(post hoc) 분할이다. 기본 지표를 바꾸는 것이 아니라 보조 지표(탐색적)로 쓴다.
 """
 import argparse
@@ -63,6 +66,12 @@ def summarize(main_csv, min_train):
                      for r in rows if _to_int(r["n_train"]) < min_train]
         rare = [x[2] for x in rare_rows]
         macro_all = _mean(f1_all)
+        sup = [_to_int(r.get("support")) for r in rows]
+        npr = [_to_int(r.get("n_pred")) for r in rows]
+        q_vals = [v for v, s in zip(f1_all, sup) if s > 0]
+        u_vals = [v for v, s, p in zip(f1_all, sup, npr) if s > 0 or p > 0]
+        absent_pred = [p for s, p in zip(sup, npr) if s == 0 and p > 0]
+        macro_union = _mean(u_vals)
         csv_f1 = _to_float(main.get(run_id, {}).get("macro_f1"))
         first = rows[0]
         out.append(OrderedDict([
@@ -76,6 +85,11 @@ def summarize(main_csv, min_train):
             ("macro_rare", _fmt(_mean(rare))),
             ("csv_macro_f1", _fmt(csv_f1)),
             ("diff_all_vs_csv", _fmt(None if csv_f1 is None else macro_all - csv_f1)),
+            ("macro_query", _fmt(_mean(q_vals))),
+            ("macro_union", _fmt(macro_union)),
+            ("n_absent_pred_classes", len(absent_pred)),
+            ("cells_in_absent_classes", sum(absent_pred)),
+            ("diff_union_vs_csv", _fmt(None if csv_f1 is None or macro_union is None else macro_union - csv_f1)),
         ]))
     return out
 

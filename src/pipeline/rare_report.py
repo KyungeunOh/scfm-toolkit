@@ -20,6 +20,7 @@ import numpy as np
 logger = logging.getLogger(__name__)
 
 DEFAULT_MIN_TRAIN = 10
+ABSENT_WARN_FRAC = 0.01  # 정답(query)에 없는 클래스로 예측된 세포 비율이 이 값 이상이면 완료 패널에 경고
 
 
 def build_n_train(prepared, id2type: Dict, adata=None, celltype_col: Optional[str] = None,
@@ -70,6 +71,14 @@ def compute_class_report(y_true, y_pred, n_train: Dict[str, int],
         "macro_f1_rare": _mean(rare),
         "rare_classes": [{"class": r["class"], "n_train": r["n_train"], "f1": r["f1"]} for r in rare],
     }
+    # 예측에는 나왔지만 정답(query)에는 없는 클래스: 위 macro F1 은 정답에 나온 클래스만 평균하므로 이 클래스는 빠진다.
+    # sweep CSV 의 macro_f1 은 이 클래스를 F1=0 으로 평균에 넣으므로(합집합) 같은 정의를 macro_f1_union 으로 같이 기록한다.
+    absent = sorted(set(y_pred) - set(y_true))
+    n_absent_cells = int(np.isin(y_pred, absent).sum()) if absent else 0
+    summary["n_absent_predicted_classes"] = len(absent)
+    summary["cells_predicted_in_absent_classes"] = n_absent_cells
+    summary["frac_cells_predicted_in_absent_classes"] = n_absent_cells / len(y_pred) if len(y_pred) else 0.0
+    summary["macro_f1_union"] = (sum(r["f1"] for r in rows) / (len(rows) + len(absent))) if rows else None
     return rows, summary
 
 
@@ -119,6 +128,11 @@ def rare_summary_text(summary: Optional[Dict]) -> str:
                           for r in summary["rare_classes"])
         text += (f"\n[bold yellow]주의: 학습 세포가 {summary['min_train']}개 미만인 클래스 {summary['n_rare']}개는 "
                  f"예측이 불안정할 수 있습니다: {items}[/bold yellow] (rare_class_report.csv 참고)")
+    if summary.get("frac_cells_predicted_in_absent_classes", 0.0) >= ABSENT_WARN_FRAC:
+        text += (f"\n[bold yellow]주의: 정답(query)에 없는 클래스 {summary['n_absent_predicted_classes']}개로 "
+                 f"{summary['cells_predicted_in_absent_classes']}개 세포({summary['frac_cells_predicted_in_absent_classes']:.1%})가 "
+                 f"예측됐습니다. reference에만 있는 클래스일 수 있습니다. 위 macro F1은 정답에 나온 클래스 기준이고, "
+                 f"예측에 나온 클래스까지 평균하면 {_f(summary.get('macro_f1_union'))}입니다.[/bold yellow]")
     if summary.get("n_train_basis") != "train_label_counts":
         text += "\n(n_train은 reference 전체 개수 기준입니다)"
     return text
