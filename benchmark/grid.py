@@ -798,6 +798,19 @@ def scfoundation_lr_all_grid(seeds=(42, 43, 44), epochs=10):
     return out
 
 
+def scfoundation_myeloid_lr_grid(seeds=(42, 43, 44), epochs=10):
+    """Myeloid(처음 보는 데이터셋) N=전체, 2-block(ft_last2): lr 1e-5/3e-5/1e-4 x seed 3개 = 9조합.
+    Brain lr_all 격자의 2-block 설정(scfoundation_subsample_all_grid)을 그대로 쓰고 lr만 바꾼다."""
+    base = scfoundation_subsample_all_grid(seeds=seeds, epochs=epochs)
+    out = []
+    for s in seeds:
+        cs = [c for c in base if c["seed"] == s and c["scfoundation_unfrozen_layers"] == 2]
+        assert len(cs) == 1, (s, len(cs))
+        for lr in (1e-5, 3e-5, 1e-4):
+            out.append(dict(cs[0], lr=lr, bn_recalibrate=True))
+    return out
+
+
 def scfoundation_lr_all_s42_grid(epochs=10):
     return scfoundation_lr_all_grid(seeds=(42,), epochs=epochs)
 

@@ -338,6 +338,7 @@ _GRID_FUNCS = {
     "lr_all_s44": grid_mod.scfoundation_lr_all_s44_grid,
     "lr_all_s45": grid_mod.scfoundation_lr_all_s45_grid,
     "lr_all_s46": grid_mod.scfoundation_lr_all_s46_grid,
+    "myeloid_lr": grid_mod.scfoundation_myeloid_lr_grid,
     "lr_all_low_s45_46": grid_mod.scfoundation_lr_all_low_s45_46_grid,
     "lr_all_lower_s45_46": grid_mod.scfoundation_lr_all_lower_s45_46_grid,
     "lr_all_low": grid_mod.scfoundation_lr_all_low_grid,

@@ -127,6 +127,17 @@ def run_one(adapter, ctx: dict, override: dict, device, csv_path: Path, memory_b
     _torch.manual_seed(_seed)
     if _torch.cuda.is_available():
         _torch.cuda.manual_seed_all(_seed)
+    import os as _os
+    _det = _os.environ.get("SCFM_DETERMINISTIC", "0")
+    if _det in ("1", "2"):  # 2026-12-15 비결정성 원인 분리용: 1 = 결정적 알고리즘 요구, 2 = 1 + attention을 math 커널로 고정
+        _torch.use_deterministic_algorithms(True, warn_only=True)
+        _torch.backends.cudnn.deterministic = True
+        _torch.backends.cudnn.benchmark = False
+        if _det == "2" and hasattr(_torch.backends.cuda, "enable_math_sdp"):
+            _torch.backends.cuda.enable_flash_sdp(False)
+            _torch.backends.cuda.enable_mem_efficient_sdp(False)
+            _torch.backends.cuda.enable_math_sdp(True)
+        print(f"[deterministic] level={_det} CUBLAS_WORKSPACE_CONFIG={_os.environ.get('CUBLAS_WORKSPACE_CONFIG')}", flush=True)
     try:
         prepared = adapter.prepare_inputs(ctx["adata"], cfg, vocab=ctx["vocab"])
         model = adapter.load_model(
