@@ -39,6 +39,7 @@ from pipeline.grn import (
 from pipeline.integration import evaluate_integration, save_integration_metrics, save_integration_umap
 from pipeline.reference_mapping import knn_label_transfer
 from pipeline.rare_report import build_n_train, rare_summary_text, save_rare_class_report
+from pipeline.collapse import check_collapse, collapse_warning_text
 from pipeline.report import (
     flag_low_confidence,
     save_environment_report,
@@ -214,6 +215,13 @@ def run_finetune_predict(cfg: dict, adapter, device) -> None:
             min_train=cfg.get("rare_min_train", 10))
     except Exception as e:  # 보고서 추가 기능이라 실패해도 예측/metrics 저장은 유지
         logging.getLogger(__name__).warning(f"희귀 클래스 보고 생성 실패 (예측과 metrics는 정상 저장됨): {e}")
+    collapse = None
+    try:  # 정답 label 없이 예측 분포만으로 판단하므로 예측 전용 실행에서도 동작한다
+        collapse = check_collapse(adata_result.obs["predictions"], n_train_classes=len(id2type))
+        if collapse["collapsed"]:
+            logging.getLogger(__name__).warning(f"붕괴 의심: 모든 세포({collapse['n_cells']}개)가 한 클래스({collapse['top_class']})로 예측되었습니다.")
+    except Exception as e:
+        logging.getLogger(__name__).warning(f"붕괴 감지 실패 (예측과 metrics는 정상 저장됨): {e}")
     save_resolved_config(cfg, output_dir)
     save_environment_report(output_dir)
 
@@ -230,7 +238,8 @@ def run_finetune_predict(cfg: dict, adapter, device) -> None:
             f"  ({metrics['low_confidence_count']}/{metrics['low_confidence_total']}, predictions.csv의 low_confidence 컬럼 참고)"
         )
     summary += rare_summary_text(rare_summary)
-    console.print(Panel(f"[bold green]완료![/bold green]\n{summary}", border_style="green"))
+    summary += collapse_warning_text(collapse)
+    console.print(Panel(f"[bold green]완료![/bold green]\n{summary}", border_style="red" if (collapse and collapse.get("collapsed")) else "green"))
 
 
 def run_embed(cfg: dict, adapter, device) -> None:
