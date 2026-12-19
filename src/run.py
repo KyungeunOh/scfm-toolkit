@@ -503,11 +503,47 @@ def run_grn(cfg: dict, adapter, device) -> None:
     console.print(Panel(f"[bold green]완료![/bold green]\n{summary}", border_style="green"))
 
 
+def apply_memory_budget(cfg: dict, device) -> dict:
+    """cfg에 memory_budget_gb가 있을 때만 main()이 호출한다. 키가 없으면 기존 동작과 완전히 같다.
+
+    예산(GiB 숫자, 또는 'auto'=GPU 총 용량)에 맞춰 activation checkpointing 사용 여부를 고르고
+    (pipeline/budget.py), 선택 결과를 cfg['memory_plan']에 남겨 resolved_config.yaml에 기록한다.
+    예산 안에 들어가지 않으면 학습을 시작하기 전에 이유와 함께 중단한다.
+    """
+    from pipeline.budget import apply_decision, choose, detect_total_mib, resolve_budget_mib
+
+    total = resolve_budget_mib(cfg, detect=detect_total_mib if device.type == "cuda" else None)
+    if total is None:
+        console.print("[yellow]memory_budget_gb가 auto인데 GPU가 없어 메모리 선택기를 건너뜁니다.[/yellow]")
+        return cfg
+    decision = choose(cfg["model"], cfg, total)
+    color = {"as_is": "green", "enable_checkpointing": "yellow", "user_setting": "cyan",
+             "no_profile": "yellow", "refuse": "red"}.get(decision.action, "white")
+    console.print(f"[{color}]메모리 선택기: {decision.message}[/{color}]")
+    if decision.action == "refuse":
+        console.print(Panel(f"[bold red]메모리 예산 초과[/bold red]\n{decision.message}",
+                            border_style="red", title="실행 중단"))
+        sys.exit(1)
+    cfg = apply_decision(cfg, decision)
+    cfg["memory_plan"] = {
+        "action": decision.action,
+        "budget_mib": round(total, 1),
+        "usable_mib": round(decision.usable_mib, 1),
+        "est_no_ckpt_mib": round(decision.est_no_ckpt_mib, 1),
+        "est_ckpt_mib": round(decision.est_ckpt_mib, 1),
+        "overrides": dict(decision.overrides),
+        "message": decision.message,
+    }
+    return cfg
+
+
 def main():
     setup_logging()
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", required=True)
+    parser.add_argument("--plan", action="store_true",
+                        help="학습하지 않고 메모리 선택기의 결정만 출력하고 종료한다(memory_budget_gb 필요)")
     args = parser.parse_args()
 
     console.rule("[bold]scFM Toolkit[/bold]")
@@ -568,6 +604,14 @@ def main():
     console.print(f"디바이스: [{device_color}]{device}[/{device_color}]")
     if device.type == "cuda":
         console.print(f"  GPU: {torch.cuda.get_device_name(0)}")
+
+    if mode == "finetune_predict" and cfg.get("memory_budget_gb") is not None:
+        cfg = apply_memory_budget(cfg, device)
+    if args.plan:
+        if cfg.get("memory_budget_gb") is None:
+            console.print("[yellow]--plan: memory_budget_gb가 설정에 없어 선택기가 꺼져 있습니다.[/yellow]")
+        console.print("[bold]--plan: 계획만 출력하고 종료합니다(학습하지 않음).[/bold]")
+        return
 
     if mode == "finetune_predict":
         run_finetune_predict(cfg, adapter, device)

@@ -49,4 +49,6 @@ n_hvg_genes: null
 
 # --- sweep 축 기본값 (benchmark/grid.py의 override가 이 값들을 덮어씀) ---
 precision: fp16
-activation_checkpointing: false
+activation_checkpointing: null
+# null: memory_budget_gb가 없으면 false와 같음. 아래 줄을 켜면(auto 또는 GiB 숫자) 선택기가 null일 때 값을 정함
+# memory_budget_gb: auto
